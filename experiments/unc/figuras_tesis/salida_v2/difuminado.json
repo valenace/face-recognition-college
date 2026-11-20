@@ -1,0 +1,911 @@
+{
+  "regla": {
+    "visibles": [
+      "alexa",
+      "bob",
+      "carlos",
+      "dani",
+      "fran",
+      "jesus",
+      "jose",
+      "kate",
+      "kevin"
+    ],
+    "excluidos": [
+      "val"
+    ],
+    "similitud_minima_para_visible": 0.4,
+    "ancho_minimo_identificable_px": 40,
+    "confianza_deteccion": 0.5,
+    "nota": "Filtro de privacidad mas estricto que la decision del motor. Las detecciones por tesela solo se usan para difuminar (nunca para dejar visible)."
+  },
+  "imagenes": [
+    {
+      "archivo": "01_cuadro_original.png",
+      "rostros_detectados": 24,
+      "difuminados": 20,
+      "rostros": [
+        {
+          "bbox": [
+            432.1,
+            737.8,
+            521.8,
+            852.7
+          ],
+          "ancho_px": 89.7,
+          "confianza_detector": 0.999,
+          "origen": "completa",
+          "top1": "dani",
+          "similitud": 0.6022,
+          "visible": true
+        },
+        {
+          "bbox": [
+            822.7,
+            694.2,
+            913.4,
+            800.1
+          ],
+          "ancho_px": 90.7,
+          "confianza_detector": 0.9989,
+          "origen": "completa",
+          "top1": "jose",
+          "similitud": 0.7486,
+          "visible": true
+        },
+        {
+          "bbox": [
+            823.3,
+            561.8,
+            884.8,
+            631.0
+          ],
+          "ancho_px": 61.5,
+          "confianza_detector": 0.9953,
+          "origen": "completa",
+          "top1": "fran",
+          "similitud": 0.2439,
+          "visible": false
+        },
+        {
+          "bbox": [
+            208.7,
+            455.7,
+            238.7,
+            495.4
+          ],
+          "ancho_px": 29.9,
+          "confianza_detector": 0.993,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1453.5,
+            454.2,
+            1491.2,
+            498.9
+          ],
+          "ancho_px": 37.7,
+          "confianza_detector": 0.9914,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            84.3,
+            522.0,
+            132.5,
+            581.3
+          ],
+          "ancho_px": 48.2,
+          "confianza_detector": 0.9912,
+          "origen": "completa",
+          "top1": "kate",
+          "similitud": 0.1046,
+          "visible": false
+        },
+        {
+          "bbox": [
+            357.1,
+            473.7,
+            387.6,
+            512.7
+          ],
+          "ancho_px": 30.5,
+          "confianza_detector": 0.9904,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            590.5,
+            581.5,
+            649.4,
+            661.9
+          ],
+          "ancho_px": 59.0,
+          "confianza_detector": 0.9898,
+          "origen": "completa",
+          "top1": "jose",
+          "similitud": 0.1757,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1823.7,
+            516.7,
+            1884.1,
+            587.9
+          ],
+          "ancho_px": 60.4,
+          "confianza_detector": 0.9865,
+          "origen": "completa",
+          "top1": "carlos",
+          "similitud": 0.5896,
+          "visible": true
+        },
+        {
+          "bbox": [
+            761.7,
+            426.7,
+            788.7,
+            463.8
+          ],
+          "ancho_px": 27.0,
+          "confianza_detector": 0.9843,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1316.3,
+            470.4,
+            1350.5,
+            514.6
+          ],
+          "ancho_px": 34.2,
+          "confianza_detector": 0.9825,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1596.9,
+            519.2,
+            1651.9,
+            583.9
+          ],
+          "ancho_px": 55.0,
+          "confianza_detector": 0.9799,
+          "origen": "completa",
+          "top1": "bob",
+          "similitud": 0.2229,
+          "visible": false
+        },
+        {
+          "bbox": [
+            787.7,
+            515.9,
+            833.3,
+            566.0
+          ],
+          "ancho_px": 45.6,
+          "confianza_detector": 0.9799,
+          "origen": "completa",
+          "top1": "bob",
+          "similitud": 0.2946,
+          "visible": false
+        },
+        {
+          "bbox": [
+            47.7,
+            469.8,
+            88.3,
+            519.2
+          ],
+          "ancho_px": 40.6,
+          "confianza_detector": 0.9737,
+          "origen": "completa",
+          "top1": "jesus",
+          "similitud": 0.1377,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1590.7,
+            466.8,
+            1633.9,
+            518.2
+          ],
+          "ancho_px": 43.2,
+          "confianza_detector": 0.9654,
+          "origen": "completa",
+          "top1": "alexa",
+          "similitud": 0.1276,
+          "visible": false
+        },
+        {
+          "bbox": [
+            701.9,
+            472.5,
+            735.6,
+            516.9
+          ],
+          "ancho_px": 33.7,
+          "confianza_detector": 0.9627,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            887.0,
+            428.1,
+            918.0,
+            468.7
+          ],
+          "ancho_px": 31.1,
+          "confianza_detector": 0.9512,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            846.4,
+            443.7,
+            877.9,
+            482.6
+          ],
+          "ancho_px": 31.5,
+          "confianza_detector": 0.8484,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            826.9,
+            597.4,
+            851.4,
+            626.3
+          ],
+          "ancho_px": 24.5,
+          "confianza_detector": 0.8822,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            899.1,
+            450.1,
+            916.4,
+            466.3
+          ],
+          "ancho_px": 17.3,
+          "confianza_detector": 0.8557,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            899.3,
+            430.5,
+            918.5,
+            462.6
+          ],
+          "ancho_px": 19.2,
+          "confianza_detector": 0.8127,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1896.9,
+            637.3,
+            1952.8,
+            723.4
+          ],
+          "ancho_px": 55.9,
+          "confianza_detector": 0.7518,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            822.9,
+            564.1,
+            849.8,
+            623.4
+          ],
+          "ancho_px": 26.9,
+          "confianza_detector": 0.6999,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            822.7,
+            753.7,
+            908.0,
+            806.3
+          ],
+          "ancho_px": 85.2,
+          "confianza_detector": 0.545,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "archivo": "02_deteccion.png",
+      "rostros_detectados": 24,
+      "difuminados": 20,
+      "rostros": [
+        {
+          "bbox": [
+            432.1,
+            737.8,
+            521.8,
+            852.7
+          ],
+          "ancho_px": 89.7,
+          "confianza_detector": 0.999,
+          "origen": "completa",
+          "top1": "dani",
+          "similitud": 0.6022,
+          "visible": true
+        },
+        {
+          "bbox": [
+            822.7,
+            694.2,
+            913.4,
+            800.1
+          ],
+          "ancho_px": 90.7,
+          "confianza_detector": 0.9989,
+          "origen": "completa",
+          "top1": "jose",
+          "similitud": 0.7486,
+          "visible": true
+        },
+        {
+          "bbox": [
+            823.3,
+            561.8,
+            884.8,
+            631.0
+          ],
+          "ancho_px": 61.5,
+          "confianza_detector": 0.9953,
+          "origen": "completa",
+          "top1": "fran",
+          "similitud": 0.2439,
+          "visible": false
+        },
+        {
+          "bbox": [
+            208.7,
+            455.7,
+            238.7,
+            495.4
+          ],
+          "ancho_px": 29.9,
+          "confianza_detector": 0.993,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1453.5,
+            454.2,
+            1491.2,
+            498.9
+          ],
+          "ancho_px": 37.7,
+          "confianza_detector": 0.9914,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            84.3,
+            522.0,
+            132.5,
+            581.3
+          ],
+          "ancho_px": 48.2,
+          "confianza_detector": 0.9912,
+          "origen": "completa",
+          "top1": "kate",
+          "similitud": 0.1046,
+          "visible": false
+        },
+        {
+          "bbox": [
+            357.1,
+            473.7,
+            387.6,
+            512.7
+          ],
+          "ancho_px": 30.5,
+          "confianza_detector": 0.9904,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            590.5,
+            581.5,
+            649.4,
+            661.9
+          ],
+          "ancho_px": 59.0,
+          "confianza_detector": 0.9898,
+          "origen": "completa",
+          "top1": "jose",
+          "similitud": 0.1757,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1823.7,
+            516.7,
+            1884.1,
+            587.9
+          ],
+          "ancho_px": 60.4,
+          "confianza_detector": 0.9865,
+          "origen": "completa",
+          "top1": "carlos",
+          "similitud": 0.5896,
+          "visible": true
+        },
+        {
+          "bbox": [
+            761.7,
+            426.7,
+            788.7,
+            463.8
+          ],
+          "ancho_px": 27.0,
+          "confianza_detector": 0.9843,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1316.3,
+            470.4,
+            1350.5,
+            514.6
+          ],
+          "ancho_px": 34.2,
+          "confianza_detector": 0.9825,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1596.9,
+            519.2,
+            1651.9,
+            583.9
+          ],
+          "ancho_px": 55.0,
+          "confianza_detector": 0.9799,
+          "origen": "completa",
+          "top1": "bob",
+          "similitud": 0.2229,
+          "visible": false
+        },
+        {
+          "bbox": [
+            787.7,
+            515.9,
+            833.3,
+            566.0
+          ],
+          "ancho_px": 45.6,
+          "confianza_detector": 0.9799,
+          "origen": "completa",
+          "top1": "bob",
+          "similitud": 0.2946,
+          "visible": false
+        },
+        {
+          "bbox": [
+            47.7,
+            469.8,
+            88.3,
+            519.2
+          ],
+          "ancho_px": 40.6,
+          "confianza_detector": 0.9737,
+          "origen": "completa",
+          "top1": "jesus",
+          "similitud": 0.1377,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1590.7,
+            466.8,
+            1633.9,
+            518.2
+          ],
+          "ancho_px": 43.2,
+          "confianza_detector": 0.9654,
+          "origen": "completa",
+          "top1": "alexa",
+          "similitud": 0.1276,
+          "visible": false
+        },
+        {
+          "bbox": [
+            701.9,
+            472.5,
+            735.6,
+            516.9
+          ],
+          "ancho_px": 33.7,
+          "confianza_detector": 0.9627,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            887.0,
+            428.1,
+            918.0,
+            468.7
+          ],
+          "ancho_px": 31.1,
+          "confianza_detector": 0.9512,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            846.4,
+            443.7,
+            877.9,
+            482.6
+          ],
+          "ancho_px": 31.5,
+          "confianza_detector": 0.8484,
+          "origen": "completa",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            826.9,
+            597.4,
+            851.4,
+            626.3
+          ],
+          "ancho_px": 24.5,
+          "confianza_detector": 0.8822,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            899.1,
+            450.1,
+            916.4,
+            466.3
+          ],
+          "ancho_px": 17.3,
+          "confianza_detector": 0.8557,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            899.3,
+            430.5,
+            918.5,
+            462.6
+          ],
+          "ancho_px": 19.2,
+          "confianza_detector": 0.8127,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1896.9,
+            637.3,
+            1952.8,
+            723.4
+          ],
+          "ancho_px": 55.9,
+          "confianza_detector": 0.7518,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            822.9,
+            564.1,
+            849.8,
+            623.4
+          ],
+          "ancho_px": 26.9,
+          "confianza_detector": 0.6999,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            822.7,
+            753.7,
+            908.0,
+            806.3
+          ],
+          "ancho_px": 85.2,
+          "confianza_detector": 0.545,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        }
+      ]
+    },
+    {
+      "archivo": "10_directorio.png",
+      "rostros_detectados": 0,
+      "difuminados": 0,
+      "rostros": []
+    },
+    {
+      "archivo": "11_sesion_detalle.png",
+      "rostros_detectados": 0,
+      "difuminados": 0,
+      "rostros": []
+    },
+    {
+      "archivo": "12_en_vivo.png",
+      "rostros_detectados": 13,
+      "difuminados": 13,
+      "rostros": [
+        {
+          "bbox": [
+            1396.1,
+            759.1,
+            1435.2,
+            808.4
+          ],
+          "ancho_px": 39.1,
+          "confianza_detector": 0.9997,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2161.8,
+            726.4,
+            2182.8,
+            749.4
+          ],
+          "ancho_px": 21.0,
+          "confianza_detector": 0.9995,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1527.4,
+            763.1,
+            1558.6,
+            804.1
+          ],
+          "ancho_px": 31.2,
+          "confianza_detector": 0.9992,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2003.0,
+            764.2,
+            2050.0,
+            826.1
+          ],
+          "ancho_px": 47.0,
+          "confianza_detector": 0.9989,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2085.0,
+            727.2,
+            2104.9,
+            750.4
+          ],
+          "ancho_px": 19.9,
+          "confianza_detector": 0.9987,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2215.0,
+            749.4,
+            2239.0,
+            775.1
+          ],
+          "ancho_px": 24.1,
+          "confianza_detector": 0.9986,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1643.3,
+            753.5,
+            1660.9,
+            777.7
+          ],
+          "ancho_px": 17.7,
+          "confianza_detector": 0.9971,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2114.3,
+            756.2,
+            2129.9,
+            781.3
+          ],
+          "ancho_px": 15.7,
+          "confianza_detector": 0.995,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            1805.3,
+            765.8,
+            1824.6,
+            790.5
+          ],
+          "ancho_px": 19.3,
+          "confianza_detector": 0.9946,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2205.0,
+            712.8,
+            2226.4,
+            739.0
+          ],
+          "ancho_px": 21.4,
+          "confianza_detector": 0.9933,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2248.5,
+            732.6,
+            2268.7,
+            758.6
+          ],
+          "ancho_px": 20.2,
+          "confianza_detector": 0.9861,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2241.0,
+            739.5,
+            2255.3,
+            760.8
+          ],
+          "ancho_px": 14.3,
+          "confianza_detector": 0.9092,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        },
+        {
+          "bbox": [
+            2155.2,
+            750.1,
+            2174.9,
+            767.3
+          ],
+          "ancho_px": 19.7,
+          "confianza_detector": 0.5565,
+          "origen": "tesela",
+          "top1": null,
+          "similitud": null,
+          "visible": false
+        }
+      ]
+    }
+  ]
+}

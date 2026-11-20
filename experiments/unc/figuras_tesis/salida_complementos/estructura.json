@@ -1,0 +1,869 @@
+{
+  "generado_por": "experiments/unc/figuras_tesis/salida_complementos/estructura.json",
+  "fuentes": [
+    "cv_college/urls.py",
+    "apps/attendance/urls.py",
+    "apps/academic/urls.py",
+    "apps/attendance/views.py",
+    "apps/attendance/api.py",
+    "apps/academic/views.py",
+    "apps/users/views.py",
+    "templates/base.html",
+    "templates/attendance/*.html",
+    "templates/academic/*.html",
+    "templates/profesor/*.html",
+    "core/*.py",
+    "scripts/*.py"
+  ],
+  "notas_generales": [
+    "Superusuario y rol DEVELOPER tienen acceso completo a todas las vistas (RoleRequiredMixin/role_required).",
+    "Las vistas de detalle/gestion de sesion comprueban ademas que el usuario sea el profesor dueno de la sesion o un directivo (_puede_gestionar).",
+    "Los roles se toman de apps/users/models.py::User.Role: DEVELOPER, DIRECTOR, COORDINATOR, PROFESSOR, STUDENT."
+  ],
+  "menu": [
+    {
+      "seccion": "Directorio",
+      "url": "/directorio/",
+      "vista": "apps.attendance.views.directorio",
+      "metodo": "GET",
+      "roles": [
+        "cualquier usuario autenticado"
+      ],
+      "plantilla": "attendance/directorio.html"
+    },
+    {
+      "seccion": "Sesiones",
+      "url": "/sesiones/",
+      "vista": "apps.attendance.views.sesiones",
+      "metodo": "GET",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR"
+      ],
+      "plantilla": "attendance/sesiones.html"
+    },
+    {
+      "seccion": "Control de Asistencia",
+      "url": "/en-vivo/",
+      "vista": "apps.attendance.views.live_attendance",
+      "metodo": "GET",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR"
+      ],
+      "plantilla": "attendance/live.html"
+    }
+  ],
+  "funciones": {
+    "directorio": [
+      {
+        "funcion": "Listar estudiantes y estado biometrico",
+        "descripcion": "Lista los usuarios con rol STUDENT, su matricula y si tienen biometria.",
+        "vista": "apps.attendance.views.directorio",
+        "url": "/directorio/",
+        "metodo": "GET",
+        "roles": [
+          "cualquier usuario autenticado"
+        ],
+        "plantilla": "attendance/directorio.html"
+      },
+      {
+        "funcion": "Nuevo Registro",
+        "descripcion": "Abre el modal de enrolamiento (sin enviar) y envia el video a la API.",
+        "vista": "apps.attendance.api.RegistroBiometricoView",
+        "url": "/api/enrolar/",
+        "metodo": "POST",
+        "roles": [
+          "DEVELOPER",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/directorio.html (modal-registro)"
+      },
+      {
+        "funcion": "Re-enrolar",
+        "descripcion": "Mismo endpoint que Nuevo Registro con sobrescribir=1; actualiza el embedding.",
+        "vista": "apps.attendance.api.RegistroBiometricoView",
+        "url": "/api/enrolar/",
+        "metodo": "POST",
+        "roles": [
+          "DEVELOPER",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/directorio.html"
+      },
+      {
+        "funcion": "Revocar biometria",
+        "descripcion": "Borra el FaceEmbedding del usuario y recarga el indice del motor.",
+        "vista": "apps.attendance.views.revocar_biometria",
+        "url": "/directorio/<int:user_id>/revocar/",
+        "metodo": "POST",
+        "roles": [
+          "DEVELOPER",
+          "DIRECTOR",
+          "COORDINATOR"
+        ],
+        "plantilla": "attendance/directorio.html"
+      }
+    ],
+    "sesiones": [
+      {
+        "funcion": "Listar sesiones",
+        "descripcion": "Lista las sesiones de clase con su asignatura, fecha, estado y resumen.",
+        "vista": "apps.attendance.views.sesiones",
+        "url": "/sesiones/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesiones.html"
+      },
+      {
+        "funcion": "Crear sesion de demostracion",
+        "descripcion": "Crea una SesionClase nueva con la asignacion DEMO-FLUJO (boton de en-vivo y de sesiones).",
+        "vista": "apps.attendance.views.crear_sesion_demo_view",
+        "url": "/en-vivo/sesion-demo/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/live.html + attendance/sesiones.html"
+      },
+      {
+        "funcion": "Detalle de sesion",
+        "descripcion": "Muestra resumen (confirmados, ausentes, revision, intrusos, spoofing) y los registros.",
+        "vista": "apps.attendance.views.sesion_detalle",
+        "url": "/sesiones/<int:sesion_id>/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Aceptar / Rechazar asistencia limite",
+        "descripcion": "Resuelve una fila de la banda 0.30-0.40 (tipo_evento RECHAZADO al rechazar).",
+        "vista": "apps.attendance.views.resolver_revision",
+        "url": "/sesiones/<int:sesion_id>/revision/<int:registro_id>/<str:accion>/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Marcar presente",
+        "descripcion": "Marca manualmente como presente a un inscrito ausente.",
+        "vista": "apps.attendance.views.marcar_presente",
+        "url": "/sesiones/<int:sesion_id>/presente/<int:estudiante_id>/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Descartar alerta (intruso/spoofing)",
+        "descripcion": "Marca la alerta como revisada; no borra el registro.",
+        "vista": "apps.attendance.views.descartar_registro",
+        "url": "/sesiones/<int:sesion_id>/registros/<int:registro_id>/descartar/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Ver captura",
+        "descripcion": "Abre el recorte guardado en captura_fraude (media/fraudes/). No es una vista: enlace directo al archivo.",
+        "vista": "apps.attendance.models.RegistroAsistencia.captura_fraude.url",
+        "url": "/media/fraudes/<archivo>",
+        "metodo": "GET",
+        "roles": [
+          "mismos que el detalle de la sesion"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Eliminar sesion",
+        "descripcion": "Borra la sesion, sus registros y sus capturas de disco.",
+        "vista": "apps.attendance.views.eliminar_sesion",
+        "url": "/sesiones/<int:sesion_id>/eliminar/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/sesion_detalle.html"
+      },
+      {
+        "funcion": "Eliminar todas las sesiones",
+        "descripcion": "Borra todas las sesiones y sus capturas (solo directivo/desarrollador).",
+        "vista": "apps.attendance.views.eliminar_todas_sesiones",
+        "url": "/sesiones/eliminar-todas/",
+        "metodo": "POST",
+        "roles": [
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": "attendance/sesiones.html"
+      }
+    ],
+    "control_asistencia": [
+      {
+        "funcion": "Abrir Control de Asistencia",
+        "descripcion": "Pagina con el stream MJPEG, metricas y selector de sesion.",
+        "vista": "apps.attendance.views.live_attendance",
+        "url": "/en-vivo/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/live.html"
+      },
+      {
+        "funcion": "Iniciar captura",
+        "descripcion": "Abre la camara o el video indicado y arranca el hilo del motor.",
+        "vista": "apps.attendance.api.EnVivoIniciarView",
+        "url": "/api/en-vivo/iniciar/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": null
+      },
+      {
+        "funcion": "Detener captura",
+        "descripcion": "Detiene el hilo y cierra la fuente.",
+        "vista": "apps.attendance.api.EnVivoDetenerView",
+        "url": "/api/en-vivo/detener/",
+        "metodo": "POST",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": null
+      },
+      {
+        "funcion": "Consultar estado",
+        "descripcion": "Devuelve frames, fps, caras y confirmados de la captura en curso.",
+        "vista": "apps.attendance.api.EnVivoEstadoView",
+        "url": "/api/en-vivo/estado/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": null
+      },
+      {
+        "funcion": "Ultimo frame (JPEG)",
+        "descripcion": "Respaldo del stream; devuelve el ultimo cuadro anotado.",
+        "vista": "apps.attendance.api.EnVivoFrameView",
+        "url": "/api/en-vivo/frame/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": null
+      },
+      {
+        "funcion": "Stream MJPEG",
+        "descripcion": "Flujo continuo multipart con los cuadros anotados.",
+        "vista": "apps.attendance.api.EnVivoStreamView",
+        "url": "/api/en-vivo/stream/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR",
+          "DEVELOPER"
+        ],
+        "plantilla": null
+      },
+      {
+        "funcion": "Ver asistencia de la sesion",
+        "descripcion": "Enlace al detalle de la sesion seleccionada.",
+        "vista": "apps.attendance.views.sesion_detalle",
+        "url": "/sesiones/<int:sesion_id>/",
+        "metodo": "GET",
+        "roles": [
+          "PROFESSOR",
+          "COORDINATOR",
+          "DIRECTOR"
+        ],
+        "plantilla": "attendance/live.html"
+      }
+    ],
+    "fuera_del_menu": {
+      "academic_profesor": [
+        {
+          "funcion": "Panel del profesor",
+          "vista": "apps.academic.views.PanelProfesorView",
+          "url": "/academic/profesor/panel/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "profesor/panel_principal.html"
+        },
+        {
+          "funcion": "Mi horario",
+          "vista": "apps.academic.views.MiHorarioView",
+          "url": "/academic/profesor/horario/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "profesor/mi_horario.html"
+        },
+        {
+          "funcion": "Mis materias",
+          "vista": "apps.academic.views.MateriasProfesorView",
+          "url": "/academic/profesor/materias/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "profesor/materias.html"
+        },
+        {
+          "funcion": "Detalle de asignacion",
+          "vista": "apps.academic.views.DetalleAsignacionView",
+          "url": "/academic/profesor/asignacion/<int:pk>/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "profesor/detalle_asignacion.html"
+        },
+        {
+          "funcion": "Iniciar clase de hoy",
+          "vista": "apps.academic.views.IniciarSesionView",
+          "url": "/academic/profesor/iniciar-sesion/<int:asignacion_id>/",
+          "metodo": "POST",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": null
+        },
+        {
+          "funcion": "Monitor de clase",
+          "vista": "apps.attendance.views.ClaseEnVivoView",
+          "url": "/academic/profesor/monitor-clase/<int:session_id>/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "academic/monitor_clase.html"
+        },
+        {
+          "funcion": "Metricas por alumno",
+          "vista": "apps.academic.views.MetricasAlumnoView",
+          "url": "/academic/profesor/metricas-alumno/<int:student_id>/<int:class_id>/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "academic/metricas_alumno.html"
+        },
+        {
+          "funcion": "Historial de clases",
+          "vista": "apps.academic.views.HistorialClasesView",
+          "url": "/academic/profesor/historial/",
+          "metodo": "GET",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "academic/historial_clases.html"
+        },
+        {
+          "funcion": "Resolver alerta (falsa alarma / confirmar fraude)",
+          "vista": "apps.attendance.views.ResolverAlertaAPI",
+          "url": "/academic/profesor/api/resolver-alerta/",
+          "metodo": "POST",
+          "roles": [
+            "PROFESSOR"
+          ],
+          "plantilla": "academic/monitor_clase.html"
+        },
+        {
+          "funcion": "Procesar dataset por lotes",
+          "vista": "apps.attendance.views.ProcesarDatasetView",
+          "url": "/academic/profesor/api/procesar-dataset/<int:session_id>/",
+          "metodo": "POST",
+          "roles": [
+            "PROFESSOR",
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": null
+        },
+        {
+          "funcion": "Limpiar sesion",
+          "vista": "apps.attendance.views.LimpiarSesionView",
+          "url": "/academic/profesor/api/limpiar-sesion/<int:session_id>/",
+          "metodo": "POST",
+          "roles": [
+            "PROFESSOR",
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": null
+        }
+      ],
+      "academic_coordinador": [
+        {
+          "funcion": "Panel de enrolamiento",
+          "vista": "apps.academic.views.PanelEnrolamientoView",
+          "url": "/academic/coordinador/enrolamiento/",
+          "metodo": "GET",
+          "roles": [
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": "coordinacion/panel_enrolamiento.html"
+        },
+        {
+          "funcion": "Visor academico",
+          "vista": "apps.academic.views.VisorAcademicoView",
+          "url": "/academic/coordinador/visor-academico/",
+          "metodo": "GET",
+          "roles": [
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": "coordinacion/visor_academico.html"
+        },
+        {
+          "funcion": "Enrolar rostro (API)",
+          "vista": "apps.academic.views.EnrolarRostroAPI",
+          "url": "/academic/coordinador/api/enrolar-rostro/",
+          "metodo": "POST",
+          "roles": [
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": null
+        },
+        {
+          "funcion": "Reportes de asistencia",
+          "vista": "apps.attendance.views.ReportesAsistenciaView",
+          "url": "/academic/coordinador/reportes/",
+          "metodo": "GET",
+          "roles": [
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": "coordinacion/reportes_asistencia.html"
+        }
+      ],
+      "academic_director": [
+        {
+          "funcion": "Auditoria de seguridad",
+          "vista": "apps.attendance.views.AuditoriaSeguridadView",
+          "url": "/academic/director/auditoria/",
+          "metodo": "GET",
+          "roles": [
+            "COORDINATOR",
+            "DIRECTOR"
+          ],
+          "plantilla": "coordinacion/auditoria_seguridad.html"
+        }
+      ],
+      "users": [
+        {
+          "funcion": "Gestion de profesores",
+          "vista": "apps.users.views.GestionProfesoresView",
+          "url": "/gestion/profesores/",
+          "metodo": "GET",
+          "roles": [
+            "DEVELOPER"
+          ],
+          "plantilla": "developer/gestion_profesores.html"
+        },
+        {
+          "funcion": "Editar correo de profesor",
+          "vista": "apps.users.views.EditarCorreoProfesorAPI",
+          "url": "/api/profesores/editar-correo/",
+          "metodo": "POST",
+          "roles": [
+            "DEVELOPER"
+          ],
+          "plantilla": null
+        },
+        {
+          "funcion": "Restablecer credenciales de profesor",
+          "vista": "apps.users.views.RestablecerCredencialesAPI",
+          "url": "/api/profesores/restablecer-credenciales/",
+          "metodo": "POST",
+          "roles": [
+            "DEVELOPER"
+          ],
+          "plantilla": null
+        },
+        {
+          "funcion": "Perfil de usuario",
+          "vista": "apps.users.views.PerfilUsuarioView",
+          "url": "/perfil/",
+          "metodo": "GET",
+          "roles": [
+            "cualquier usuario autenticado"
+          ],
+          "plantilla": "registration/perfil.html"
+        }
+      ],
+      "auth": [
+        {
+          "funcion": "Iniciar sesion",
+          "vista": "django.contrib.auth.views.LoginView",
+          "url": "/login/",
+          "metodo": "GET/POST",
+          "roles": [
+            "publico"
+          ],
+          "plantilla": "registration/login.html"
+        },
+        {
+          "funcion": "Cerrar sesion",
+          "vista": "django.contrib.auth.views.LogoutView",
+          "url": "/logout/",
+          "metodo": "POST",
+          "roles": [
+            "cualquier usuario autenticado"
+          ],
+          "plantilla": null
+        }
+      ],
+      "admin": [
+        {
+          "funcion": "Administracion de Django",
+          "vista": "django.contrib.admin.site",
+          "url": "/admin/",
+          "metodo": "GET/POST",
+          "roles": [
+            "is_staff"
+          ],
+          "plantilla": null
+        }
+      ],
+      "raiz": [
+        {
+          "funcion": "Redireccion a Directorio",
+          "vista": "django.views.generic.RedirectView",
+          "url": "/",
+          "metodo": "GET",
+          "roles": [
+            "cualquiera"
+          ],
+          "plantilla": null
+        }
+      ]
+    }
+  },
+  "api": [
+    {
+      "endpoint": "/api/enrolar/",
+      "metodo": "POST",
+      "vista": "apps.attendance.api.RegistroBiometricoView",
+      "roles": [
+        "DEVELOPER",
+        "COORDINATOR",
+        "DIRECTOR"
+      ]
+    },
+    {
+      "endpoint": "/api/en-vivo/iniciar/",
+      "metodo": "POST",
+      "vista": "apps.attendance.api.EnVivoIniciarView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR",
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/api/en-vivo/detener/",
+      "metodo": "POST",
+      "vista": "apps.attendance.api.EnVivoDetenerView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR",
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/api/en-vivo/estado/",
+      "metodo": "GET",
+      "vista": "apps.attendance.api.EnVivoEstadoView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR",
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/api/en-vivo/frame/",
+      "metodo": "GET",
+      "vista": "apps.attendance.api.EnVivoFrameView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR",
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/api/en-vivo/stream/",
+      "metodo": "GET",
+      "vista": "apps.attendance.api.EnVivoStreamView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR",
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/academic/profesor/api/resolver-alerta/",
+      "metodo": "POST",
+      "vista": "apps.attendance.views.ResolverAlertaAPI",
+      "roles": [
+        "PROFESSOR"
+      ]
+    },
+    {
+      "endpoint": "/academic/profesor/api/procesar-dataset/<session_id>/",
+      "metodo": "POST",
+      "vista": "apps.attendance.views.ProcesarDatasetView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR"
+      ]
+    },
+    {
+      "endpoint": "/academic/profesor/api/limpiar-sesion/<session_id>/",
+      "metodo": "POST",
+      "vista": "apps.attendance.views.LimpiarSesionView",
+      "roles": [
+        "PROFESSOR",
+        "COORDINATOR",
+        "DIRECTOR"
+      ]
+    },
+    {
+      "endpoint": "/academic/coordinador/api/enrolar-rostro/",
+      "metodo": "POST",
+      "vista": "apps.academic.views.EnrolarRostroAPI",
+      "roles": [
+        "COORDINATOR",
+        "DIRECTOR"
+      ]
+    },
+    {
+      "endpoint": "/api/profesores/editar-correo/",
+      "metodo": "POST",
+      "vista": "apps.users.views.EditarCorreoProfesorAPI",
+      "roles": [
+        "DEVELOPER"
+      ]
+    },
+    {
+      "endpoint": "/api/profesores/restablecer-credenciales/",
+      "metodo": "POST",
+      "vista": "apps.users.views.RestablecerCredencialesAPI",
+      "roles": [
+        "DEVELOPER"
+      ]
+    }
+  ],
+  "motor": {
+    "captura": [
+      {
+        "modulo": "Servicio en vivo (camara o video, hilo y stream MJPEG)",
+        "archivo": "core/servicio_en_vivo.py",
+        "clase": "ServicioEnVivo",
+        "funciones": [
+          "iniciar",
+          "detener",
+          "estado",
+          "frame_jpeg",
+          "stream_mjpeg",
+          "_bucle"
+        ]
+      },
+      {
+        "modulo": "Bucle de captura de consola (VideoCapture)",
+        "archivo": "scripts/asistencia_unificada_optimizada.py",
+        "clase": "MotorAsistencia",
+        "funciones": [
+          "iniciar_vigilancia"
+        ]
+      }
+    ],
+    "procesamiento": [
+      {
+        "modulo": "Preprocesado facial compartido (CLAHE, nitidez, alineacion, embedding)",
+        "archivo": "core/utils_facial.py",
+        "funciones": [
+          "aplicar_clahe",
+          "embedding_facial",
+          "es_imagen_borrosa",
+          "alinear_rostro"
+        ]
+      },
+      {
+        "modulo": "Procesamiento por lotes de imagenes",
+        "archivo": "core/procesador_batch.py",
+        "funciones": [
+          "procesar_batch_imagenes"
+        ]
+      },
+      {
+        "modulo": "Hilo de captura y anotacion para la web",
+        "archivo": "core/servicio_en_vivo.py",
+        "funciones": [
+          "_dibujar",
+          "_bucle"
+        ]
+      }
+    ],
+    "identificacion": [
+      {
+        "modulo": "Motor principal: RetinaFace + ByteTrack + ArcFace + FAISS + votos",
+        "archivo": "scripts/asistencia_unificada_optimizada.py",
+        "clase": "MotorAsistencia",
+        "funciones": [
+          "procesar_frame",
+          "_decidir_identidad",
+          "_contar_voto",
+          "_resolver_conflictos"
+        ],
+        "parametros": {
+          "umbral_similitud": "0.30",
+          "votos_requeridos": "3",
+          "revalidar_cada": "30"
+        }
+      },
+      {
+        "modulo": "Base vectorial pgvector y centroides",
+        "archivo": "core/db_config.py",
+        "funciones": [
+          "cargar_centroides",
+          "guardar_centroide",
+          "alias_de"
+        ]
+      },
+      {
+        "modulo": "Enrolamiento biometrico (web y consola)",
+        "archivo": "scripts/registro_unificado.py",
+        "clase": "RegistroBiometrico",
+        "funciones": [
+          "enrolar_usuario",
+          "enrolar_usuario_headless",
+          "_evaluar_calidad"
+        ]
+      },
+      {
+        "modulo": "Modelos de vision (RetinaFace, ArcFace, MiniFASNet)",
+        "archivo": "uniface (paquete externo)",
+        "funciones": [
+          "create_detector",
+          "create_recognizer",
+          "create_spoofer"
+        ]
+      }
+    ],
+    "prueba_de_vida": [
+      {
+        "modulo": "Liveness del motor de asistencia (MiniFASNet, umbral 0.90, omitido <60 px)",
+        "archivo": "scripts/asistencia_unificada_optimizada.py",
+        "funciones": [
+          "_evaluar_liveness"
+        ],
+        "parametros": {
+          "umbral_liveness": "0.90",
+          "tamano_minimo_liveness_px": "60"
+        }
+      },
+      {
+        "modulo": "Puerta de liveness en el enrolamiento",
+        "archivo": "scripts/registro_unificado.py",
+        "funciones": [
+          "_evaluar_calidad"
+        ],
+        "parametros": {
+          "umbral_liveness": "0.90",
+          "check_liveness": "parametro (default False)"
+        }
+      }
+    ],
+    "registro": [
+      {
+        "modulo": "Traduccion de decisiones a RegistroAsistencia (intrusos, spoofing, pings)",
+        "archivo": "core/registro_asistencia.py",
+        "funciones": [
+          "aplicar_decisiones",
+          "mapa_estudiantes"
+        ]
+      },
+      {
+        "modulo": "Seguimiento de intrusos (mejor similitud y promedio por pista)",
+        "archivo": "core/intrusos.py",
+        "clase": "SeguimientoIntrusos"
+      },
+      {
+        "modulo": "Sesion de demostracion (profesor, asignatura y sesion)",
+        "archivo": "core/sesion_demo.py",
+        "funciones": [
+          "crear_sesion_demo",
+          "limpiar_sesion_demo"
+        ]
+      },
+      {
+        "modulo": "API de enrolamiento y de asistencia en vivo",
+        "archivo": "apps/attendance/api.py",
+        "clases": [
+          "RegistroBiometricoView",
+          "EnVivoIniciarView",
+          "EnVivoDetenerView",
+          "EnVivoEstadoView",
+          "EnVivoFrameView",
+          "EnVivoStreamView"
+        ]
+      }
+    ]
+  }
+}

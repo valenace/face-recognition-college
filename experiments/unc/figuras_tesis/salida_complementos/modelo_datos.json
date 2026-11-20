@@ -1,0 +1,1924 @@
+{
+  "generado_por": "experiments/unc/figuras_tesis/modelo_datos.py",
+  "apps": [
+    "users",
+    "academic",
+    "attendance"
+  ],
+  "modelos": [
+    {
+      "app": "users",
+      "modelo": "User",
+      "etiqueta": "users.User",
+      "tabla": "users_user",
+      "verbose_name": "usuario",
+      "verbose_name_plural": "usuarios",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "password",
+          "columna_db": "password",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 128,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 128,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "last_login",
+          "columna_db": "last_login",
+          "tipo_django": "DateTimeField",
+          "tipo_db": {
+            "data_type": "timestamp with time zone",
+            "udt_name": "timestamptz",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "is_superuser",
+          "columna_db": "is_superuser",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": false,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "username",
+          "columna_db": "username",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 150,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": 150,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "first_name",
+          "columna_db": "first_name",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 150,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 150,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "last_name",
+          "columna_db": "last_name",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 150,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 150,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "email",
+          "columna_db": "email",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 254,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 254,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "is_staff",
+          "columna_db": "is_staff",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": false,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "is_active",
+          "columna_db": "is_active",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": true,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "date_joined",
+          "columna_db": "date_joined",
+          "tipo_django": "DateTimeField",
+          "tipo_db": {
+            "data_type": "timestamp with time zone",
+            "udt_name": "timestamptz",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "<callable:now>",
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "role",
+          "columna_db": "role",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "STUDENT",
+          "choices": [
+            [
+              "DEVELOPER",
+              "Desarrollador"
+            ],
+            [
+              "DIRECTOR",
+              "Directivo"
+            ],
+            [
+              "COORDINATOR",
+              "Coordinador"
+            ],
+            [
+              "PROFESSOR",
+              "Profesor"
+            ],
+            [
+              "STUDENT",
+              "Estudiante"
+            ]
+          ],
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "avatar",
+          "columna_db": "avatar",
+          "tipo_django": "FileField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 100,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 100,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "groups",
+          "columna_db": null,
+          "tipo_django": "ManyToManyField",
+          "tipo_db": {},
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ManyToMany",
+            "modelo_destino": "auth.Group",
+            "tabla_intermedia": "users_user_groups",
+            "related_name": "user_set",
+            "on_delete": null
+          }
+        },
+        {
+          "nombre": "user_permissions",
+          "columna_db": null,
+          "tipo_django": "ManyToManyField",
+          "tipo_db": {},
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ManyToMany",
+            "modelo_destino": "auth.Permission",
+            "tabla_intermedia": "users_user_user_permissions",
+            "related_name": "user_set",
+            "on_delete": null
+          }
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "admin.LogEntry",
+          "campo": "user",
+          "related_name": "logentry_set",
+          "tipo": "ForeignKey"
+        },
+        {
+          "desde": "academic.Estudiante",
+          "campo": "user",
+          "related_name": "estudiante_perfil",
+          "tipo": "OneToOne"
+        },
+        {
+          "desde": "academic.AsignacionClase",
+          "campo": "profesor",
+          "related_name": "asignaciones_profesor",
+          "tipo": "ForeignKey"
+        },
+        {
+          "desde": "attendance.FaceEmbedding",
+          "campo": "user",
+          "related_name": "face_data",
+          "tipo": "OneToOne"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "Asignatura",
+      "etiqueta": "academic.Asignatura",
+      "tabla": "academic_asignatura",
+      "verbose_name": "Asignatura",
+      "verbose_name_plural": "Asignaturas",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "nombre",
+          "columna_db": "nombre",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 100,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 100,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "codigo",
+          "columna_db": "codigo",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "descripcion",
+          "columna_db": "descripcion",
+          "tipo_django": "TextField",
+          "tipo_db": {
+            "data_type": "text",
+            "udt_name": "text",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "academic.AsignacionClase",
+          "campo": "asignatura",
+          "related_name": "asignaciones_materia",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "Salon",
+      "etiqueta": "academic.Salon",
+      "tabla": "academic_salon",
+      "verbose_name": "Salón",
+      "verbose_name_plural": "Salones",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "nombre",
+          "columna_db": "nombre",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 50,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 50,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "capacidad",
+          "columna_db": "capacidad",
+          "tipo_django": "IntegerField",
+          "tipo_db": {
+            "data_type": "integer",
+            "udt_name": "int4",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "ubicacion",
+          "columna_db": "ubicacion",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 100,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 100,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "academic.AsignacionClase",
+          "campo": "salon",
+          "related_name": "asignaciones_salon",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "Seccion",
+      "etiqueta": "academic.Seccion",
+      "tabla": "academic_seccion",
+      "verbose_name": "Sección",
+      "verbose_name_plural": "Secciones",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "codigo",
+          "columna_db": "codigo",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "academic.AsignacionClase",
+          "campo": "seccion",
+          "related_name": "asignaciones_grupo",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "Estudiante",
+      "etiqueta": "academic.Estudiante",
+      "tabla": "academic_estudiante",
+      "verbose_name": "Estudiante",
+      "verbose_name_plural": "Estudiantes",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "user",
+          "columna_db": "user_id",
+          "tipo_django": "OneToOneField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "OneToOne",
+            "modelo_destino": "users.User",
+            "columna_db": "user_id",
+            "related_name": "estudiante_perfil",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "matricula",
+          "columna_db": "matricula",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 30,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": 30,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "activo",
+          "columna_db": "activo",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": true,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "academic.Inscripcion",
+          "campo": "estudiante",
+          "related_name": "inscripciones_alumno",
+          "tipo": "ForeignKey"
+        },
+        {
+          "desde": "attendance.RegistroAsistencia",
+          "campo": "estudiante",
+          "related_name": "asistencias",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "AsignacionClase",
+      "etiqueta": "academic.AsignacionClase",
+      "tabla": "academic_asignacionclase",
+      "verbose_name": "Asignación de Clase",
+      "verbose_name_plural": "Asignaciones de Clases",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [
+        [
+          "seccion",
+          "dia_semana",
+          "horario_inicio"
+        ]
+      ],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "profesor",
+          "columna_db": "profesor_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "users.User",
+            "columna_db": "profesor_id",
+            "related_name": "asignaciones_profesor",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "asignatura",
+          "columna_db": "asignatura_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.Asignatura",
+            "columna_db": "asignatura_id",
+            "related_name": "asignaciones_materia",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "seccion",
+          "columna_db": "seccion_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.Seccion",
+            "columna_db": "seccion_id",
+            "related_name": "asignaciones_grupo",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "salon",
+          "columna_db": "salon_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.Salon",
+            "columna_db": "salon_id",
+            "related_name": "asignaciones_salon",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "dia_semana",
+          "columna_db": "dia_semana",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 15,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "LUNES",
+          "choices": [
+            [
+              "LUNES",
+              "Lunes"
+            ],
+            [
+              "MARTES",
+              "Martes"
+            ],
+            [
+              "MIERCOLES",
+              "Miércoles"
+            ],
+            [
+              "JUEVES",
+              "Jueves"
+            ],
+            [
+              "VIERNES",
+              "Viernes"
+            ],
+            [
+              "SABADO",
+              "Sábado"
+            ],
+            [
+              "DOMINGO",
+              "Domingo"
+            ]
+          ],
+          "max_length": 15,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "horario_inicio",
+          "columna_db": "horario_inicio",
+          "tipo_django": "TimeField",
+          "tipo_db": {
+            "data_type": "time without time zone",
+            "udt_name": "time",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "horario_fin",
+          "columna_db": "horario_fin",
+          "tipo_django": "TimeField",
+          "tipo_db": {
+            "data_type": "time without time zone",
+            "udt_name": "time",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "academic.Inscripcion",
+          "campo": "asignacion_clase",
+          "related_name": "inscripciones_clase",
+          "tipo": "ForeignKey"
+        },
+        {
+          "desde": "attendance.SesionClase",
+          "campo": "asignacion_clase",
+          "related_name": "sesiones",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "academic",
+      "modelo": "Inscripcion",
+      "etiqueta": "academic.Inscripcion",
+      "tabla": "academic_inscripcion",
+      "verbose_name": "Inscripción",
+      "verbose_name_plural": "Inscripciones",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [
+        [
+          "estudiante",
+          "asignacion_clase"
+        ]
+      ],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "estudiante",
+          "columna_db": "estudiante_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.Estudiante",
+            "columna_db": "estudiante_id",
+            "related_name": "inscripciones_alumno",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "asignacion_clase",
+          "columna_db": "asignacion_clase_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.AsignacionClase",
+            "columna_db": "asignacion_clase_id",
+            "related_name": "inscripciones_clase",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "fecha_inscripcion",
+          "columna_db": "fecha_inscripcion",
+          "tipo_django": "DateField",
+          "tipo_db": {
+            "data_type": "date",
+            "udt_name": "date",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": false,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": []
+    },
+    {
+      "app": "attendance",
+      "modelo": "FaceEmbedding",
+      "etiqueta": "attendance.FaceEmbedding",
+      "tabla": "attendance_faceembedding",
+      "verbose_name": "embedding facial",
+      "verbose_name_plural": "embeddings faciales",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "user",
+          "columna_db": "user_id",
+          "tipo_django": "OneToOneField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "OneToOne",
+            "modelo_destino": "users.User",
+            "columna_db": "user_id",
+            "related_name": "face_data",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "embedding",
+          "columna_db": "embedding",
+          "tipo_django": "VectorField",
+          "tipo_db": {
+            "data_type": "USER-DEFINED",
+            "udt_name": "vector",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "modelo",
+          "columna_db": "modelo",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 50,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "arcface",
+          "choices": null,
+          "max_length": 50,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "n_muestras",
+          "columna_db": "n_muestras",
+          "tipo_django": "PositiveIntegerField",
+          "tipo_db": {
+            "data_type": "integer",
+            "udt_name": "int4",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": 0,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "fuente",
+          "columna_db": "fuente",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "WEB",
+          "choices": [
+            [
+              "VIDEO",
+              "Video de registro"
+            ],
+            [
+              "IMPORTADO",
+              "Importado del pickle"
+            ],
+            [
+              "WEB",
+              "Registro web (IA)"
+            ]
+          ],
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "fecha",
+          "columna_db": "fecha",
+          "tipo_django": "DateTimeField",
+          "tipo_db": {
+            "data_type": "timestamp with time zone",
+            "udt_name": "timestamptz",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "<callable:now>",
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "created_at",
+          "columna_db": "created_at",
+          "tipo_django": "DateTimeField",
+          "tipo_db": {
+            "data_type": "timestamp with time zone",
+            "udt_name": "timestamptz",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": false,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "updated_at",
+          "columna_db": "updated_at",
+          "tipo_django": "DateTimeField",
+          "tipo_db": {
+            "data_type": "timestamp with time zone",
+            "udt_name": "timestamptz",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": false,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": []
+    },
+    {
+      "app": "attendance",
+      "modelo": "SesionClase",
+      "etiqueta": "attendance.SesionClase",
+      "tabla": "attendance_sesionclase",
+      "verbose_name": "sesión de clase",
+      "verbose_name_plural": "sesiones de clases",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "asignacion_clase",
+          "columna_db": "asignacion_clase_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.AsignacionClase",
+            "columna_db": "asignacion_clase_id",
+            "related_name": "sesiones",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "fecha",
+          "columna_db": "fecha",
+          "tipo_django": "DateField",
+          "tipo_db": {
+            "data_type": "date",
+            "udt_name": "date",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": false,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "estado",
+          "columna_db": "estado",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "EN_CURSO",
+          "choices": [
+            [
+              "EN_CURSO",
+              "en curso"
+            ],
+            [
+              "FINALIZADA",
+              "finalizada"
+            ]
+          ],
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "notas_profesor",
+          "columna_db": "notas_profesor",
+          "tipo_django": "TextField",
+          "tipo_db": {
+            "data_type": "text",
+            "udt_name": "text",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "",
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": [
+        {
+          "desde": "attendance.RegistroAsistencia",
+          "campo": "sesion",
+          "related_name": "asistencias",
+          "tipo": "ForeignKey"
+        }
+      ]
+    },
+    {
+      "app": "attendance",
+      "modelo": "RegistroAsistencia",
+      "etiqueta": "attendance.RegistroAsistencia",
+      "tabla": "attendance_registroasistencia",
+      "verbose_name": "registro de asistencia",
+      "verbose_name_plural": "registros de asistencia",
+      "abstracto": false,
+      "proxy": false,
+      "unique_together": [
+        [
+          "sesion",
+          "estudiante"
+        ]
+      ],
+      "ordering": [],
+      "campos": [
+        {
+          "nombre": "id",
+          "columna_db": "id",
+          "tipo_django": "BigAutoField",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": true,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": true,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "sesion",
+          "columna_db": "sesion_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "attendance.SesionClase",
+            "columna_db": "sesion_id",
+            "related_name": "asistencias",
+            "on_delete": "CASCADE",
+            "nulo": false
+          }
+        },
+        {
+          "nombre": "estudiante",
+          "columna_db": "estudiante_id",
+          "tipo_django": "ForeignKey",
+          "tipo_db": {
+            "data_type": "bigint",
+            "udt_name": "int8",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": true,
+          "relacion": {
+            "tipo": "ForeignKey",
+            "modelo_destino": "academic.Estudiante",
+            "columna_db": "estudiante_id",
+            "related_name": "asistencias",
+            "on_delete": "CASCADE",
+            "nulo": true
+          }
+        },
+        {
+          "nombre": "hora_entrada",
+          "columna_db": "hora_entrada",
+          "tipo_django": "TimeField",
+          "tipo_db": {
+            "data_type": "time without time zone",
+            "udt_name": "time",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "hora_salida",
+          "columna_db": "hora_salida",
+          "tipo_django": "TimeField",
+          "tipo_db": {
+            "data_type": "time without time zone",
+            "udt_name": "time",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "ultima_vez_visto",
+          "columna_db": "ultima_vez_visto",
+          "tipo_django": "TimeField",
+          "tipo_db": {
+            "data_type": "time without time zone",
+            "udt_name": "time",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "similitud_ia",
+          "columna_db": "similitud_ia",
+          "tipo_django": "FloatField",
+          "tipo_db": {
+            "data_type": "double precision",
+            "udt_name": "float8",
+            "max_length": null,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "es_fraude",
+          "columna_db": "es_fraude",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": false,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "captura_fraude",
+          "columna_db": "captura_fraude",
+          "tipo_django": "FileField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 100,
+            "nullable": true,
+            "default": null
+          },
+          "nulo": true,
+          "unico": false,
+          "default": null,
+          "choices": null,
+          "max_length": 100,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "tipo_evento",
+          "columna_db": "tipo_evento",
+          "tipo_django": "CharField",
+          "tipo_db": {
+            "data_type": "character varying",
+            "udt_name": "varchar",
+            "max_length": 20,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "ASISTENCIA_NORMAL",
+          "choices": [
+            [
+              "ASISTENCIA_NORMAL",
+              "Asistencia Normal"
+            ],
+            [
+              "INTRUSO",
+              "Intruso"
+            ],
+            [
+              "OTRA_SECCION",
+              "Otra Sección"
+            ],
+            [
+              "SPOOFING",
+              "Spoofing"
+            ],
+            [
+              "RECHAZADO",
+              "Rechazado por el profesor"
+            ]
+          ],
+          "max_length": 20,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "alerta_revisada",
+          "columna_db": "alerta_revisada",
+          "tipo_django": "BooleanField",
+          "tipo_db": {
+            "data_type": "boolean",
+            "udt_name": "bool",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": false,
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "notas_auditoria",
+          "columna_db": "notas_auditoria",
+          "tipo_django": "TextField",
+          "tipo_db": {
+            "data_type": "text",
+            "udt_name": "text",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "",
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        },
+        {
+          "nombre": "historial_intervalos",
+          "columna_db": "historial_intervalos",
+          "tipo_django": "JSONField",
+          "tipo_db": {
+            "data_type": "jsonb",
+            "udt_name": "jsonb",
+            "max_length": null,
+            "nullable": false,
+            "default": null
+          },
+          "nulo": false,
+          "unico": false,
+          "default": "<callable:list>",
+          "choices": null,
+          "max_length": null,
+          "primary_key": false,
+          "editable": true,
+          "es_relacion": false,
+          "relacion": null
+        }
+      ],
+      "relaciones_inversas": []
+    }
+  ],
+  "pgvector": {
+    "extensiones": [
+      {
+        "extname": "plpgsql",
+        "extversion": "1.0"
+      },
+      {
+        "extname": "vector",
+        "extversion": "0.6.0"
+      }
+    ],
+    "columna": {
+      "columna": "embedding",
+      "tipo": "vector(512)",
+      "typmod": 512
+    },
+    "dimension": 512,
+    "indices": [
+      {
+        "indexname": "attendance_faceembedding_pkey",
+        "indexdef": "CREATE UNIQUE INDEX attendance_faceembedding_pkey ON public.attendance_faceembedding USING btree (id)"
+      },
+      {
+        "indexname": "attendance_faceembedding_user_id_key",
+        "indexdef": "CREATE UNIQUE INDEX attendance_faceembedding_user_id_key ON public.attendance_faceembedding USING btree (user_id)"
+      },
+      {
+        "indexname": "faceembedding_hnsw",
+        "indexdef": "CREATE INDEX faceembedding_hnsw ON public.attendance_faceembedding USING hnsw (embedding vector_cosine_ops) WITH (m='16', ef_construction='64')"
+      }
+    ],
+    "nota": "VectorField(dimensions=512) de pgvector; el indice HNSW usa vector_cosine_ops. La columna se guarda en claro (no hay cifrado)."
+  },
+  "tablas_fuera_de_los_modelos_propios": [
+    {
+      "table_name": "auth_group",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "auth_group_permissions",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "auth_permission",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "django_admin_log",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "django_content_type",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "django_migrations",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "django_session",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "users_user_groups",
+      "table_type": "BASE TABLE"
+    },
+    {
+      "table_name": "users_user_user_permissions",
+      "table_type": "BASE TABLE"
+    }
+  ]
+}

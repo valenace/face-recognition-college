@@ -1,0 +1,65 @@
+[
+  {
+    "posicion": 1,
+    "objetivo_yaw": -45,
+    "cuadro": 106,
+    "segundo": 3.5003,
+    "yaw": -45.46,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  },
+  {
+    "posicion": 2,
+    "objetivo_yaw": -30,
+    "cuadro": 110,
+    "segundo": 3.6337,
+    "yaw": -30.15,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  },
+  {
+    "posicion": 3,
+    "objetivo_yaw": -15,
+    "cuadro": 57,
+    "segundo": 1.8668,
+    "yaw": -15.13,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  },
+  {
+    "posicion": 4,
+    "objetivo_yaw": 0,
+    "cuadro": 5,
+    "segundo": 0.1333,
+    "yaw": 0.02,
+    "estado_inscripcion": "descartado",
+    "motivo": "POSE REPETIDA (0.95)"
+  },
+  {
+    "posicion": 5,
+    "objetivo_yaw": 15,
+    "cuadro": 62,
+    "segundo": 2.0335,
+    "yaw": 16.15,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  },
+  {
+    "posicion": 6,
+    "objetivo_yaw": 30,
+    "cuadro": 65,
+    "segundo": 2.1335,
+    "yaw": 30.51,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  },
+  {
+    "posicion": 7,
+    "objetivo_yaw": 45,
+    "cuadro": 71,
+    "segundo": 2.3335,
+    "yaw": 44.41,
+    "estado_inscripcion": "no analizado",
+    "motivo": null
+  }
+]

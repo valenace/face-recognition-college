@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 sys.path.append(str(RAIZ))
 sys.path.append(str(Path(__file__).resolve().parent))
 
-from demo_util import caja, crear_writer, franja, rellenar, sin_acentos, texto  # noqa: E402
+from demo_util import caja, crear_writer, franja, pill, rellenar, sin_acentos, texto  # noqa: E402
 
 from core.db_config import PREFIJO_ALIAS, conectar  # noqa: E402
 
@@ -49,6 +49,7 @@ COLOR_SUAVE = (150, 150, 156)
 COLOR_OK = (80, 220, 120)
 COLOR_RECHAZO = (0, 0, 255)
 COLOR_AVISO = (0, 215, 255)
+COLOR_BLUE = (233, 165, 14)  # #0ea5e9 en BGR
 
 
 def nombre_de(persona):
@@ -171,7 +172,9 @@ def main():
             lienzo[:] = COLOR_FONDO
             rellenar(lienzo, 0, 0, ANCHO, CABECERA, (20, 20, 22))
             texto(lienzo, "REGISTRO BIOMETRICO", (20, 35), 0.62, COLOR_TEXTO, 2)
-            texto(lienzo, nombre, (300, 35), 0.55, COLOR_OK, 1)
+            texto(lienzo, nombre, (300, 35), 0.55, COLOR_BLUE, 1)
+            pill(lienzo, 640, 12, 120, 30, COLOR_BLUE)
+            texto(lienzo, "Grabando", (658, 33), 0.50, (255, 255, 255), 1)
             texto(lienzo, f"{len(aceptadas)} / {MAX_FOTOS} fotos", (ANCHO - 190, 35), 0.55, COLOR_TEXTO, 1)
 
             alto_original, ancho_original = frame.shape[:2]

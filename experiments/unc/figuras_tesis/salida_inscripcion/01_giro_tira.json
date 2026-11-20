@@ -1,0 +1,44 @@
+[
+  {
+    "posicion": 1,
+    "cuadro": 45,
+    "segundo": 1.4668,
+    "yaw": -35.94
+  },
+  {
+    "posicion": 2,
+    "cuadro": 41,
+    "segundo": 1.3335,
+    "yaw": -27.71
+  },
+  {
+    "posicion": 3,
+    "cuadro": 32,
+    "segundo": 1.0334,
+    "yaw": -18.24
+  },
+  {
+    "posicion": 4,
+    "cuadro": 24,
+    "segundo": 0.7667,
+    "yaw": -16.54
+  },
+  {
+    "posicion": 5,
+    "cuadro": 21,
+    "segundo": 0.6667,
+    "yaw": -10.87
+  },
+  {
+    "posicion": 6,
+    "cuadro": 1,
+    "segundo": 0.0,
+    "yaw": -0.23
+  },
+  {
+    "posicion": 7,
+    "cuadro": 13,
+    "segundo": 0.4,
+    "yaw": 1.03
+  }
+]

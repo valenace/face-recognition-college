@@ -210,7 +210,16 @@ __marimo__/
 # Own folders
 
 /data/
-/experiments/
+/experiments/*
+# Solo el material de las figuras de tesis se versiona dentro de experiments/
+!/experiments/unc/
+/experiments/unc/*
+!/experiments/unc/figuras_tesis/
+/experiments/unc/figuras_tesis/salida/originales/
+/experiments/unc/figuras_tesis/salida_v2/originales/
+/experiments/unc/figuras_tesis/salida_inscripcion/originales/
+/experiments/unc/figuras_tesis/salida_complementos/originales/
+/experiments/unc/figuras_tesis/respaldo_val/
 /captures
 /media
 

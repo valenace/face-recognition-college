@@ -45,6 +45,14 @@ def franja(frame, x, y, ancho, alto, color, alpha=0.85):
     cv2.addWeighted(capa, alpha, frame, 1 - alpha, 0, frame)
 
 
+def pill(frame, x, y, ancho, alto, color):
+    """Rectángulo redondeado (píldora) relleno."""
+    r = alto // 2
+    cv2.rectangle(frame, (x + r, y), (x + ancho - r, y + alto), color, -1)
+    cv2.circle(frame, (x + r, y + r), r, color, -1)
+    cv2.circle(frame, (x + ancho - r, y + r), r, color, -1)
+
+
 def crear_writer(ruta, fps, ancho, alto):
     ruta.parent.mkdir(parents=True, exist_ok=True)
     return cv2.VideoWriter(

@@ -1,0 +1,176 @@
+{
+  "video": "data/unc/salon/VID_20260907_102851_parte2_36s-fin.mp4",
+  "video_origen": "data/unc/salon/VID_20260907_102851.mp4",
+  "estudiante": "carlos",
+  "fps": 29.996796,
+  "cuadro": 2089,
+  "segundo": 69.6074,
+  "cuadro_video_completo_0based": 3168,
+  "segundo_video_completo": 105.6113,
+  "track_id": 179,
+  "estado": "CONFIRMADO",
+  "revision": false,
+  "bbox_detector": [
+    1823.68,
+    516.69,
+    1884.08,
+    587.92
+  ],
+  "ancho_rostro_px": 60.4,
+  "alto_rostro_px": 71.22,
+  "confianza_detector": 0.9865,
+  "landmarks_5pt": [
+    [
+      1844.45,
+      542.06
+    ],
+    [
+      1870.9,
+      542.86
+    ],
+    [
+      1859.41,
+      555.13
+    ],
+    [
+      1845.45,
+      567.04
+    ],
+    [
+      1867.18,
+      567.9
+    ]
+  ],
+  "frontalidad": {
+    "ratio_ojos_ancho": 0.4379,
+    "inclinacion_ojos": 0.0302,
+    "nariz_centrada": true,
+    "frontal_valida": true,
+    "score": 0.4247
+  },
+  "embedding": {
+    "dim": 512,
+    "norma": 1.0,
+    "primeros_6": [
+      -0.074002,
+      -0.038308,
+      -0.001856,
+      -0.033037,
+      -0.006509,
+      0.038285
+    ],
+    "ultimos_2": [
+      -0.049275,
+      0.032148
+    ]
+  },
+  "similitudes": [
+    {
+      "nombre": "carlos",
+      "similitud": 0.589673
+    },
+    {
+      "nombre": "kate",
+      "similitud": 0.161986
+    },
+    {
+      "nombre": "bob",
+      "similitud": 0.138949
+    },
+    {
+      "nombre": "val",
+      "similitud": 0.120057
+    },
+    {
+      "nombre": "dani",
+      "similitud": 0.073536
+    },
+    {
+      "nombre": "alexa",
+      "similitud": 0.022327
+    },
+    {
+      "nombre": "jesus",
+      "similitud": -0.01877
+    },
+    {
+      "nombre": "fran",
+      "similitud": -0.019839
+    },
+    {
+      "nombre": "kevin",
+      "similitud": -0.027825
+    },
+    {
+      "nombre": "jose",
+      "similitud": -0.045459
+    }
+  ],
+  "top2": {
+    "nombre": "kate",
+    "similitud": 0.161986
+  },
+  "margen_top1_top2": 0.427687,
+  "umbral_similitud": 0.3,
+  "umbral_revision": 0.4,
+  "decision": {
+    "estado": "CONFIRMADO",
+    "similitud_en_la_decision": 0.589673,
+    "similitud_recalculada_en_el_cuadro": 0.589673,
+    "nota": "En un cuadro CONFIRMADO el motor calcula el embedding y la similitud que aqui se repiten con la misma funcion."
+  },
+  "liveness": {
+    "score": 0.992721,
+    "is_real": true,
+    "umbral": 0.9,
+    "decision_motor": "real",
+    "nota": "El motor solo usa real/fraude/omitido; el score se guarda del mismo MiniFASNet en el mismo cuadro."
+  },
+  "votos": {
+    "evento": 16,
+    "cuadro_elegido_es_confirmacion": true,
+    "frames": [
+      {
+        "cuadro": 2087,
+        "segundo": 69.5408,
+        "cuadro_video_completo_0based": 3166,
+        "conteo": 1,
+        "similitud": 0.5489469766616821
+      },
+      {
+        "cuadro": 2088,
+        "segundo": 69.5741,
+        "cuadro_video_completo_0based": 3167,
+        "conteo": 2,
+        "similitud": 0.5582578182220459
+      },
+      {
+        "cuadro": 2089,
+        "segundo": 69.6074,
+        "cuadro_video_completo_0based": 3168,
+        "conteo": 3,
+        "similitud": 0.5896726250648499
+      }
+    ]
+  },
+  "configuracion": {
+    "umbral_similitud": 0.3,
+    "umbral_revision": 0.4,
+    "umbral_liveness": 0.9,
+    "confianza_minima_deteccion": 0.75,
+    "tamano_minimo_rostro_px": 40,
+    "tamano_minimo_liveness_px": 60,
+    "votos_requeridos": 3,
+    "ventana_votos": 5,
+    "revalidar_cada": 30,
+    "margen_conflicto": 0.05,
+    "frames_veto": 90
+  },
+  "modelos": {
+    "uniface": "3.3.0",
+    "detector": "RetinaFace",
+    "reconocedor": "ArcFace",
+    "antispoofing": "MiniFASNet"
+  },
+  "n_rostros_detectados_en_cuadro": 10
+}
