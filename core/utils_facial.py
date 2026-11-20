@@ -88,6 +88,41 @@ def difuminar_rostros(imagen, cajas, radio=0.45, ksize_min=15, ksize_max=81):
     return salida
 
 
+def difuminar_region(imagen, caja, sigma=None, pasadas=2, margen=0.12):
+    """Difumina una región con un gaussiano de sigma explícito.
+
+    Se usa para las capturas de evidencia: permite aplicar la regla de
+    privacidad por persona (media para Carlos, fuerte para el resto) sin
+    depender del tamaño del kernel. `margen` amplía la caja para cubrir pelo y
+    mentón; `pasadas` repite el desenfoque para que no quede detalle.
+    """
+    if imagen is None or getattr(imagen, "size", 0) == 0:
+        return imagen
+
+    alto_img, ancho_img = imagen.shape[:2]
+    x1, y1, x2, y2 = (float(v) for v in caja[:4])
+    ancho, alto = x2 - x1, y2 - y1
+    if ancho <= 0 or alto <= 0:
+        return imagen
+
+    if sigma is None:
+        sigma = max(14.0, ancho / 4.0)
+    sigma = max(1.0, float(sigma))
+
+    mx, my = ancho * margen, alto * margen
+    x1, y1 = max(0, int(x1 - mx)), max(0, int(y1 - my))
+    x2, y2 = min(ancho_img, int(x2 + mx)), min(alto_img, int(y2 + my))
+    if x2 - x1 < 2 or y2 - y1 < 2:
+        return imagen
+
+    salida = imagen.copy()
+    roi = salida[y1:y2, x1:x2]
+    for _ in range(max(1, int(pasadas))):
+        roi = cv2.GaussianBlur(roi, (0, 0), sigmaX=sigma, sigmaY=sigma)
+    salida[y1:y2, x1:x2] = roi
+    return salida
+
+
 def alinear_rostro(frame, landmarks_5pts, target_size=(224, 224)):
     if landmarks_5pts is None or len(landmarks_5pts) < 2:
         return None

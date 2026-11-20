@@ -216,3 +216,39 @@ class TestAlinearRostro:
         resultado = alinear_rostro(frame, landmarks)
         assert resultado is not None
         assert resultado.shape == (224, 224, 3)
+
+
+@pytest.mark.unit
+class TestDifuminarRegion:
+    def _tablero(self, lado=200):
+        imagen = np.zeros((lado, lado, 3), dtype=np.uint8)
+        for y in range(0, lado, 10):
+            for x in range(0, lado, 10):
+                if (x // 10 + y // 10) % 2 == 0:
+                    imagen[y:y + 10, x:x + 10] = 255
+        return imagen
+
+    def test_preserva_forma_y_reduce_detalle(self):
+        from core.utils_facial import difuminar_region
+
+        imagen = self._tablero()
+        resultado = difuminar_region(imagen, (50, 50, 150, 150), sigma=12, pasadas=2)
+        assert resultado.shape == imagen.shape
+        antes = np.var(imagen[60:140, 60:140].astype(float))
+        despues = np.var(resultado[60:140, 60:140].astype(float))
+        assert despues < antes
+
+    def test_sigma_explicito_y_una_pasada(self):
+        from core.utils_facial import difuminar_region
+
+        imagen = self._tablero()
+        resultado = difuminar_region(imagen, (50, 50, 150, 150), sigma=4, pasadas=1)
+        assert resultado.shape == imagen.shape
+        assert not np.array_equal(resultado, imagen)
+
+    def test_caja_invalida_no_falla(self):
+        from core.utils_facial import difuminar_region
+
+        imagen = self._tablero()
+        resultado = difuminar_region(imagen, (100, 100, 100, 100))
+        assert np.array_equal(resultado, imagen)

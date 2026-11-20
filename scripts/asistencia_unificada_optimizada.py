@@ -529,8 +529,25 @@ class MotorAsistencia:
             print("Error: No se pudo acceder a la cámara o flujo de video.")
             return
 
+        fps_video = cap.get(cv2.CAP_PROP_FPS) or 0
+        total_frames = cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0
+        duracion = (
+            total_frames / fps_video
+            if fps_video > 0 and total_frames > 0
+            else None
+        )
+        programador = None
+        if sesion is not None:
+            from core.capturas_sesion import ProgramadorCapturas
+
+            programador = ProgramadorCapturas(sesion, duracion_segundos=duracion)
+        frame_idx = 0
+        ultimo_frame = None
+        ultimas_decisiones = []
+
         cv2.namedWindow("Control de Asistencia", cv2.WINDOW_NORMAL)
-        tiempo_previo = time.time()
+        inicio = time.time()
+        tiempo_previo = inicio
 
         try:
             while True:
@@ -539,6 +556,8 @@ class MotorAsistencia:
                     break
 
                 decisiones = self.procesar_frame(frame)
+                ultimo_frame = frame
+                ultimas_decisiones = decisiones
 
                 if sesion is not None:
                     resumen = aplicar_decisiones(
@@ -547,26 +566,40 @@ class MotorAsistencia:
                         seguimiento=seguimiento,
                     )
                     self.asistencia_hoy.update(resumen["confirmados"])
+                    if programador is not None:
+                        progreso = (
+                            frame_idx / fps_video
+                            if fps_video > 0 and total_frames > 0
+                            else time.time() - inicio
+                        )
+                        programador.evaluar(frame, decisiones, progreso)
+                frame_idx += 1
 
+                frame_mostrar = frame.copy()
                 for d in decisiones:
                     x1, y1, x2, y2 = d["bbox"]
-                    self._dibujar_ui(frame, x1, y1, x2, y2, d["nombre"],
+                    self._dibujar_ui(frame_mostrar, x1, y1, x2, y2, d["nombre"],
                                      COLORES.get(d["estado"], (0, 0, 255)), d["track_id"])
 
                 t_actual = time.time()
                 fps = 1 / (t_actual - tiempo_previo) if (t_actual - tiempo_previo) > 0 else 0
                 tiempo_previo = t_actual
 
-                cv2.putText(frame, f"FPS: {int(fps)}", (20, 40),
+                cv2.putText(frame_mostrar, f"FPS: {int(fps)}", (20, 40),
                             cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 255), 2)
-                cv2.putText(frame, f"Asistencia Hoy: {len(self.asistencia_hoy)}",
-                            (20, frame.shape[0] - 20), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
+                cv2.putText(frame_mostrar, f"Asistencia Hoy: {len(self.asistencia_hoy)}",
+                            (20, frame_mostrar.shape[0] - 20), cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
 
-                cv2.imshow("Control de Asistencia", frame)
+                cv2.imshow("Control de Asistencia", frame_mostrar)
                 if cv2.waitKey(1) & 0xFF == ord("q"):
                     break
 
         finally:
+            if programador is not None and ultimo_frame is not None:
+                try:
+                    programador.finalizar(ultimo_frame, ultimas_decisiones)
+                except Exception as exc:
+                    print(f"[AVISO] No se pudieron cerrar las capturas: {exc}")
             cap.release()
             cv2.destroyAllWindows()
             if limpiar and sesion is not None:

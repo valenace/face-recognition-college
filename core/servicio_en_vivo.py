@@ -163,6 +163,22 @@ class ServicioEnVivo:
                 return
 
             fps_video = captura.get(cv2.CAP_PROP_FPS) or 0
+            total_frames = captura.get(cv2.CAP_PROP_FRAME_COUNT) or 0
+            duracion = (
+                total_frames / fps_video
+                if fps_video > 0 and total_frames > 0
+                else None
+            )
+            programador = None
+            if sesion is not None:
+                from core.capturas_sesion import ProgramadorCapturas
+
+                programador = ProgramadorCapturas(
+                    sesion, duracion_segundos=duracion
+                )
+            frame_idx = 0
+            ultimo_frame = None
+            ultimas_decisiones = []
             espera = 1.0 / fps_video if fps_video > 0 else 0
             inicio = time.time()
 
@@ -176,6 +192,8 @@ class ServicioEnVivo:
                     motor.recargar_centroides()
 
                 decisiones = motor.procesar_frame(frame)
+                ultimo_frame = frame
+                ultimas_decisiones = decisiones
 
                 if sesion is not None:
                     resumen = aplicar_decisiones(
@@ -186,7 +204,16 @@ class ServicioEnVivo:
                 else:
                     resumen = {"confirmados": []}
 
-                anotado = _dibujar(frame, decisiones)
+                if programador is not None:
+                    progreso = (
+                        frame_idx / fps_video
+                        if fps_video > 0 and total_frames > 0
+                        else time.time() - inicio
+                    )
+                    programador.evaluar(frame, decisiones, progreso)
+                frame_idx += 1
+
+                anotado = _dibujar(frame.copy(), decisiones)
                 ok, buffer = cv2.imencode(".jpg", anotado, [cv2.IMWRITE_JPEG_QUALITY, 80])
                 if ok:
                     with self._cond:
@@ -202,6 +229,11 @@ class ServicioEnVivo:
                 if espera:
                     time.sleep(max(0.0, espera - (time.time() - arranque)))
 
+            if programador is not None and ultimo_frame is not None:
+                try:
+                    programador.finalizar(ultimo_frame, ultimas_decisiones)
+                except Exception as exc:
+                    print(f"[AVISO] No se pudieron cerrar las capturas: {exc}")
             captura.release()
         except Exception as e:
             self._fallar(str(e))
