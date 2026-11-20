@@ -813,3 +813,104 @@ class FlujoAsistenciaTests(TestCase):
             servicio_en_vivo._jpeg = None
             servicio_en_vivo._estado["frames"] = 0
 
+
+
+class SesionDetalleYRegistroFacialTestCase(TestCase):
+    """Pantallas nuevas: banda de revisión, cierre de sesión y modo demostración."""
+
+    def setUp(self):
+        self.profesor = User.objects.create_user(
+            username="prof_pantallas", password="x", role=User.Role.PROFESSOR
+        )
+        self.desarrollador = User.objects.create_user(
+            username="dev_pantallas", password="x", role=User.Role.DEVELOPER
+        )
+        self.alumno = User.objects.create_user(
+            username="alumno_pantallas", password="x", role=User.Role.STUDENT
+        )
+        self.estudiante = Estudiante.objects.create(
+            user=self.alumno, matricula="MAT-777"
+        )
+        self.asignatura = Asignatura.objects.create(nombre="Redes", codigo="RED101")
+        self.salon = Salon.objects.create(nombre="Aula 7", capacidad=30)
+        self.seccion = Seccion.objects.create(codigo="C")
+        self.asignacion = AsignacionClase.objects.create(
+            profesor=self.profesor,
+            asignatura=self.asignatura,
+            seccion=self.seccion,
+            salon=self.salon,
+            horario_inicio="08:00:00",
+            horario_fin="10:00:00",
+        )
+        Inscripcion.objects.create(
+            estudiante=self.estudiante, asignacion_clase=self.asignacion
+        )
+        self.sesion = SesionClase.objects.create(
+            asignacion_clase=self.asignacion,
+            estado=SesionClase.Estado.EN_CURSO,
+        )
+
+    def _registro(self, similitud):
+        return RegistroAsistencia.objects.create(
+            sesion=self.sesion,
+            estudiante=self.estudiante,
+            hora_entrada=time(8, 5),
+            ultima_vez_visto=time(9, 55),
+            similitud_ia=similitud,
+        )
+
+    def test_en_revision_banda_030_040(self):
+        registro = self._registro(0.35)
+        self.assertTrue(registro.en_revision)
+        registro.similitud_ia = 0.45
+        self.assertFalse(registro.en_revision)
+
+    def test_rechazada_no_esta_en_revision(self):
+        registro = self._registro(0.35)
+        registro.alerta_revisada = True
+        registro.save(update_fields=["alerta_revisada"])
+        self.assertFalse(registro.en_revision)
+
+    def test_finalizar_sesion_copia_la_salida(self):
+        registro = self._registro(0.91)
+        self.client.force_login(self.profesor)
+        respuesta = self.client.post(
+            reverse("finalizar_sesion", kwargs={"sesion_id": self.sesion.id})
+        )
+        self.assertEqual(respuesta.status_code, 302)
+        self.sesion.refresh_from_db()
+        registro.refresh_from_db()
+        self.assertEqual(self.sesion.estado, SesionClase.Estado.FINALIZADA)
+        self.assertEqual(registro.hora_salida, time(9, 55))
+
+    def test_solo_el_dueno_o_un_directivo_finaliza(self):
+        otro = User.objects.create_user(
+            username="otro_prof", password="x", role=User.Role.PROFESSOR
+        )
+        self.client.force_login(otro)
+        self.client.post(
+            reverse("finalizar_sesion", kwargs={"sesion_id": self.sesion.id})
+        )
+        self.sesion.refresh_from_db()
+        self.assertEqual(self.sesion.estado, SesionClase.Estado.EN_CURSO)
+
+    def test_demo_solo_para_developer(self):
+        self.client.force_login(self.profesor)
+        respuesta = self.client.get(
+            reverse("sesion_detalle", kwargs={"sesion_id": self.sesion.id}) + "?demo=1"
+        )
+        self.assertNotContains(respuesta, "Visión Artificial")
+        self.assertContains(respuesta, "Redes")
+
+        self.client.force_login(self.desarrollador)
+        respuesta = self.client.get(
+            reverse("sesion_detalle", kwargs={"sesion_id": self.sesion.id}) + "?demo=1"
+        )
+        self.assertContains(respuesta, "Visión Artificial")
+        self.assertContains(respuesta, "Suplantación de identidad")
+
+    def test_demo_directorio_no_usa_la_base(self):
+        self.client.force_login(self.desarrollador)
+        respuesta = self.client.get(reverse("directorio") + "?demo=1")
+        self.assertContains(respuesta, "Valentina Ruiz")
+        self.assertContains(respuesta, "Registrar rostro")

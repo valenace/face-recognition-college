@@ -11,9 +11,15 @@ import json
 from apps.users.permissions import RoleRequiredMixin, role_required
 from apps.attendance.models import FaceEmbedding, RegistroAsistencia, SesionClase
 from apps.academic.models import Estudiante, Inscripcion
+from core.demo_contexto import (
+    contexto_demo_directorio,
+    contexto_demo_sesion,
+    es_modo_demo,
+)
 
-# Similitud por debajo de la cual una asistencia necesita revisión humana.
-UMBRAL_REVISION = 0.40
+# Similitud por debajo de la cual una asistencia necesita revisión humana: la
+# banda 0.30–0.40 vive en `RegistroAsistencia.en_revision`.
+DIAS_SEMANA = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
 
 User = get_user_model()
@@ -94,10 +100,13 @@ def eliminar_todas_sesiones(request):
 
 @login_required
 def directorio(request):
-    """Vista del directorio de estudiantes con enrolamiento biométrico."""
+    """Vista del directorio de estudiantes con registro facial."""
+    if es_modo_demo(request):
+        return render(request, "attendance/directorio.html", contexto_demo_directorio())
+
     estudiantes = list(
         User.objects.filter(role=User.Role.STUDENT)
-        .select_related("face_data")
+        .select_related("face_data", "estudiante_perfil")
         .order_by("-date_joined")
     )
     con_biometria = sum(1 for estudiante in estudiantes if hasattr(estudiante, "face_data"))
@@ -105,6 +114,7 @@ def directorio(request):
         "estudiantes": estudiantes,
         "con_biometria": con_biometria,
         "sin_biometria": len(estudiantes) - con_biometria,
+        "es_demo": False,
     })
 
 
@@ -175,34 +185,32 @@ def sesiones(request):
 
 @role_required("PROFESSOR", "COORDINATOR", "DIRECTOR")
 def sesion_detalle(request, sesion_id):
-    """Detalle de una sesión: resumen y filas de asistencia."""
+    """Detalle de una sesión: capturas de evidencia y revisión de asistencia."""
     sesion = get_object_or_404(
         SesionClase.objects.select_related(
             "asignacion_clase__asignatura",
             "asignacion_clase__seccion",
+            "asignacion_clase__salon",
             "asignacion_clase__profesor",
         ),
         pk=sesion_id,
     )
-    registros = sesion.asistencias.select_related("estudiante__user").order_by(
-        "tipo_evento", "hora_entrada", "id"
+
+    if es_modo_demo(request):
+        estado = (
+            "FINALIZADA" if request.GET.get("estado") == "finalizada" else "EN_CURSO"
+        )
+        contexto = contexto_demo_sesion(estado=estado)
+        contexto["sesion"] = sesion
+        return render(request, "attendance/sesion_detalle.html", contexto)
+
+    registros = list(
+        sesion.asistencias.select_related("estudiante__user").order_by(
+            "tipo_evento", "hora_entrada", "id"
+        )
     )
 
-    resumen = {"confirmados": 0, "intrusos": 0, "spoofing": 0, "otra_seccion": 0,
-               "rechazados": 0, "revision": 0, "ausentes": 0}
-    for registro in registros:
-        if registro.tipo_evento == RegistroAsistencia.TipoEvento.ASISTENCIA_NORMAL:
-            resumen["confirmados"] += 1
-        elif registro.tipo_evento == RegistroAsistencia.TipoEvento.INTRUSO:
-            resumen["intrusos"] += 1
-        elif registro.tipo_evento == RegistroAsistencia.TipoEvento.SPOOFING:
-            resumen["spoofing"] += 1
-        elif registro.tipo_evento == RegistroAsistencia.TipoEvento.RECHAZADO:
-            resumen["rechazados"] += 1
-        else:
-            resumen["otra_seccion"] += 1
-
-    # Nómina de la clase: quién está, quién falta y quién está en la banda de
+    # Nómina de la clase: quién está, quién falta y quién queda en la banda de
     # revisión (similitud 0.30–0.40), que el docente confirma o rechaza.
     inscritos = list(
         Inscripcion.objects.filter(asignacion_clase=sesion.asignacion_clase)
@@ -215,39 +223,133 @@ def sesion_detalle(request, sesion_id):
         if registro.tipo_evento == RegistroAsistencia.TipoEvento.ASISTENCIA_NORMAL
         and registro.estudiante_id
     }
-    revision = [
-        registro
-        for registro in normales.values()
-        if registro.similitud_ia is not None
-        and registro.similitud_ia < UMBRAL_REVISION
-        and not registro.alerta_revisada
-    ]
-    revision.sort(key=lambda r: r.similitud_ia)
+    presentes = sorted(
+        normales.values(),
+        key=lambda r: (r.estudiante.user.last_name, r.estudiante.user.first_name)
+        if r.estudiante else "",
+    )
+    revision = [r for r in presentes if r.en_revision]
     ausentes = [
         inscripcion.estudiante
         for inscripcion in inscritos
         if inscripcion.estudiante_id not in normales
     ]
-    resumen["revision"] = len(revision)
-    resumen["ausentes"] = len(ausentes)
+    desconocidos = [
+        r for r in registros if r.tipo_evento == RegistroAsistencia.TipoEvento.INTRUSO
+    ]
+    suplantaciones = [
+        r for r in registros if r.tipo_evento == RegistroAsistencia.TipoEvento.SPOOFING
+    ]
+
+    capturas = {captura.motivo: captura for captura in sesion.capturas.all()}
+    capturas_lista = [
+        {
+            "motivo": "PLENA",
+            "titulo": "Plena",
+            "descripcion": "El momento con más identidades confirmadas.",
+            "captura": capturas.get("PLENA"),
+        },
+        {
+            "motivo": "ALEATORIA",
+            "titulo": "Aleatoria",
+            "descripcion": "Instante sorteado al iniciar la clase.",
+            "captura": capturas.get("ALEATORIA"),
+        },
+        {
+            "motivo": "CIERRE",
+            "titulo": "Cierre",
+            "descripcion": "Instante sorteado en el tramo final.",
+            "captura": capturas.get("CIERRE"),
+        },
+    ]
+
+    inicio_real = min(
+        (r.hora_entrada for r in registros if r.hora_entrada), default=None
+    )
+    fin_real = max(
+        (r.ultima_vez_visto for r in registros if r.ultima_vez_visto), default=None
+    )
+
+    asignacion = sesion.asignacion_clase
+    profesor = asignacion.profesor
+    vista = {
+        "titulo": asignacion.asignatura.nombre,
+        "seccion": asignacion.seccion.codigo,
+        "aula": asignacion.salon.nombre if asignacion.salon_id else "",
+        "profesor": profesor.get_full_name() or profesor.username,
+        "fecha": sesion.fecha,
+        "dia": DIAS_SEMANA[sesion.fecha.weekday()],
+        "horario": (
+            f"{asignacion.horario_inicio:%H:%M}–{asignacion.horario_fin:%H:%M}"
+        ),
+        "estado": sesion.estado,
+        "inicio_real": inicio_real.strftime("%H:%M") if inicio_real else None,
+        "fin_real": (
+            fin_real.strftime("%H:%M")
+            if sesion.estado == SesionClase.Estado.FINALIZADA and fin_real
+            else None
+        ),
+        "motivo_fin": "",
+    }
+
+    resumen = {
+        "confirmados": len(presentes),
+        "intrusos": len(desconocidos),
+        "spoofing": len(suplantaciones),
+        "otra_seccion": sum(
+            1
+            for r in registros
+            if r.tipo_evento == RegistroAsistencia.TipoEvento.OTRA_SECCION
+        ),
+        "rechazados": sum(
+            1
+            for r in registros
+            if r.tipo_evento == RegistroAsistencia.TipoEvento.RECHAZADO
+        ),
+        "revision": len(revision),
+        "ausentes": len(ausentes),
+        "total_inscritos": len(inscritos),
+    }
 
     return render(
         request,
         "attendance/sesion_detalle.html",
         {
             "sesion": sesion,
+            "vista": vista,
             "registros": registros,
             "resumen": resumen,
             "puede_gestionar": _puede_gestionar(request.user, sesion),
-            "presentes": sorted(
-                normales.values(),
-                key=lambda r: (r.estudiante.user.last_name, r.estudiante.user.first_name)
-                if r.estudiante else "",
-            ),
+            "presentes": presentes,
             "revision": revision,
             "ausentes": ausentes,
+            "desconocidos": desconocidos,
+            "suplantaciones": suplantaciones,
+            "capturas": capturas,
+            "capturas_lista": capturas_lista,
+            "es_demo": False,
         },
     )
+
+
+@role_required("PROFESSOR", "COORDINATOR", "DIRECTOR")
+def finalizar_sesion(request, sesion_id):
+    """Cierra la sesión: pasa a FINALIZADA y copia la última marca a la salida."""
+    if request.method != "POST":
+        return redirect("sesion_detalle", sesion_id=sesion_id)
+
+    sesion = get_object_or_404(SesionClase, pk=sesion_id)
+    if not _puede_gestionar(request.user, sesion):
+        return redirect("sesion_detalle", sesion_id=sesion_id)
+
+    sesion.estado = SesionClase.Estado.FINALIZADA
+    sesion.save(update_fields=["estado"])
+    for registro in sesion.asistencias.all():
+        if registro.ultima_vez_visto and not registro.hora_salida:
+            registro.hora_salida = registro.ultima_vez_visto
+            registro.save(update_fields=["hora_salida"])
+
+    return redirect("sesion_detalle", sesion_id=sesion_id)
 
 
 def _puede_gestionar(user, sesion):

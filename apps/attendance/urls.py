@@ -13,6 +13,7 @@ from apps.attendance.views import (
     crear_sesion_demo_view,
     sesiones,
     sesion_detalle,
+    finalizar_sesion,
     descartar_registro,
     eliminar_sesion,
     eliminar_todas_sesiones,
@@ -30,6 +31,7 @@ urlpatterns = [
     path("sesiones/", sesiones, name="sesiones"),
     path("sesiones/eliminar-todas/", eliminar_todas_sesiones, name="eliminar_todas_sesiones"),
     path("sesiones/<int:sesion_id>/", sesion_detalle, name="sesion_detalle"),
+    path("sesiones/<int:sesion_id>/finalizar/", finalizar_sesion, name="finalizar_sesion"),
     path("sesiones/<int:sesion_id>/eliminar/", eliminar_sesion, name="eliminar_sesion"),
     path(
         "sesiones/<int:sesion_id>/presente/<int:estudiante_id>/",
@@ -48,6 +50,8 @@ urlpatterns = [
     ),
 
     # ── API Endpoints ──────────────────────────────────────────
+    # Nombre nuevo del registro facial; /api/enrolar/ se conserva por compatibilidad.
+    path("api/registro-facial/", RegistroBiometricoView.as_view(), name="api_registro_facial"),
     path("api/enrolar/", RegistroBiometricoView.as_view(), name="api_enrolar"),
 
     # Asistencia en vivo
