@@ -30,6 +30,64 @@ def es_imagen_borrosa(imagen, umbral=80):
     return score < umbral
 
 
+def difuminar_rostros(imagen, cajas, radio=0.45, ksize_min=15, ksize_max=81):
+    """Difumina suavemente las caras indicadas por las cajas (x1, y1, x2, y2).
+
+    Se usa para la evidencia de las sesiones: el rostro queda como una region
+    borrosa, suficiente para revisar la escena sin exponer la identidad. El
+    tamano del desenfoque es proporcional a la cara y el borde es eliptico, para
+    que no se note el rectangulo del recorte.
+
+    `radio` es la fraccion del ancho/alto de la cara que se usa como kernel.
+    """
+    if imagen is None or getattr(imagen, "size", 0) == 0:
+        return imagen
+
+    salida = imagen.copy()
+    alto_img, ancho_img = salida.shape[:2]
+
+    for caja in cajas:
+        x1, y1, x2, y2 = (int(round(v)) for v in caja[:4])
+        ancho, alto = x2 - x1, y2 - y1
+        if ancho <= 0 or alto <= 0:
+            continue
+
+        # Un poco de margen para cubrir menton y pelo.
+        mx, my = int(ancho * 0.15), int(alto * 0.20)
+        x1, y1 = max(0, x1 - mx), max(0, y1 - my)
+        x2, y2 = min(ancho_img, x2 + mx), min(alto_img, y2 + my)
+        if x2 - x1 <= 1 or y2 - y1 <= 1:
+            continue
+
+        kernel = int(max(ancho, alto) * radio)
+        kernel = max(ksize_min, min(ksize_max, kernel))
+        if kernel % 2 == 0:
+            kernel += 1
+
+        roi = salida[y1:y2, x1:x2]
+        if roi.size == 0:
+            continue
+        borroso = cv2.GaussianBlur(roi, (kernel, kernel), 0)
+
+        # Mascara eliptica con borde suave para mezclar sin costuras.
+        mascara = np.zeros(roi.shape[:2], dtype=np.uint8)
+        cv2.ellipse(
+            mascara,
+            (roi.shape[1] // 2, roi.shape[0] // 2),
+            (max(1, roi.shape[1] // 2), max(1, roi.shape[0] // 2)),
+            0, 0, 360, 255, -1,
+        )
+        suavizado = max(3, kernel // 2)
+        if suavizado % 2 == 0:
+            suavizado += 1
+        mascara = cv2.GaussianBlur(mascara, (suavizado, suavizado), 0)
+        alfa = (mascara.astype(np.float32) / 255.0)[..., None]
+
+        salida[y1:y2, x1:x2] = (borroso * alfa + roi * (1.0 - alfa)).astype(np.uint8)
+
+    return salida
+
+
 def alinear_rostro(frame, landmarks_5pts, target_size=(224, 224)):
     if landmarks_5pts is None or len(landmarks_5pts) < 2:
         return None

@@ -52,6 +52,65 @@ class TestAplicarClahe:
 
 
 @pytest.mark.unit
+class TestDifuminarRostros:
+    def _tablero(self, lado=200):
+        imagen = np.zeros((lado, lado, 3), dtype=np.uint8)
+        for y in range(0, lado, 10):
+            for x in range(0, lado, 10):
+                if (x // 10 + y // 10) % 2 == 0:
+                    imagen[y:y + 10, x:x + 10] = 255
+        return imagen
+
+    def test_preserva_forma_y_tipo(self):
+        from core.utils_facial import difuminar_rostros
+
+        imagen = self._tablero()
+        resultado = difuminar_rostros(imagen, [(60, 60, 140, 140)])
+        assert resultado.shape == imagen.shape
+        assert resultado.dtype == imagen.dtype
+
+    def test_reduce_detalle_en_la_cara(self):
+        from core.utils_facial import difuminar_rostros
+
+        imagen = self._tablero()
+        resultado = difuminar_rostros(imagen, [(50, 50, 150, 150)])
+        antes = np.var(imagen[70:130, 70:130].astype(float))
+        despues = np.var(resultado[70:130, 70:130].astype(float))
+        assert despues < antes
+
+    def test_no_toca_fuera_de_la_cara(self):
+        from core.utils_facial import difuminar_rostros
+
+        imagen = self._tablero()
+        resultado = difuminar_rostros(imagen, [(50, 50, 150, 150)])
+        assert np.array_equal(resultado[:40, :40], imagen[:40, :40])
+
+    def test_varias_caras(self):
+        from core.utils_facial import difuminar_rostros
+
+        imagen = self._tablero(300)
+        resultado = difuminar_rostros(
+            imagen, [(20, 20, 100, 100), (180, 180, 280, 280)]
+        )
+        assert resultado.shape == imagen.shape
+        assert np.array_equal(resultado[130:170, 130:170], imagen[130:170, 130:170])
+
+    def test_con_none_y_vacia(self):
+        from core.utils_facial import difuminar_rostros
+
+        assert difuminar_rostros(None, [(0, 0, 10, 10)]) is None
+        vacia = np.array([], dtype=np.uint8).reshape(0, 0, 3)
+        assert difuminar_rostros(vacia, [(0, 0, 10, 10)]).size == 0
+
+    def test_caja_invalida_no_falla(self):
+        from core.utils_facial import difuminar_rostros
+
+        imagen = self._tablero()
+        resultado = difuminar_rostros(imagen, [(100, 100, 100, 100), (150, 150, 140, 140)])
+        assert resultado.shape == imagen.shape
+
+
+@pytest.mark.unit
 class TestEsImagenBorrosa:
     def test_detecta_borrosa(self, synthetic_blurry):
         assert es_imagen_borrosa(synthetic_blurry, umbral=80) == True

@@ -43,6 +43,11 @@ def _guardar_captura(registro, frame, bbox):
     recorte = frame[max(0, y1):min(alto, y2), max(0, x1):min(ancho, x2)]
     if recorte.size == 0:
         return
+    # La evidencia se guarda con el rostro difuminado: el video no se conserva.
+    from core.utils_facial import difuminar_rostros
+
+    alto_r, ancho_r = recorte.shape[:2]
+    recorte = difuminar_rostros(recorte, [(0, 0, ancho_r, alto_r)])
     ok, buffer = cv2.imencode(".jpg", recorte)
     if not ok:
         return
@@ -86,13 +91,22 @@ def _registrar_desconocido(sesion, frame, bbox, es_fraude, tipo_evento, track_id
             ultima_vez_visto=ahora,
             es_fraude=es_fraude,
             similitud_ia=similitud,
+            mejor_coincidencia=candidato or "",
+            mejor_similitud=similitud,
         )
         _guardar_captura(registro, frame, bbox)
     else:
         registro.ultima_vez_visto = ahora
         if similitud is not None:
             registro.similitud_ia = similitud
-        registro.save(update_fields=["ultima_vez_visto", "similitud_ia"])
+            registro.mejor_similitud = max(
+                similitud, registro.mejor_similitud or 0.0
+            )
+        if candidato:
+            registro.mejor_coincidencia = candidato
+        registro.save(update_fields=[
+            "ultima_vez_visto", "similitud_ia", "mejor_coincidencia", "mejor_similitud",
+        ])
     return registro
 
 
