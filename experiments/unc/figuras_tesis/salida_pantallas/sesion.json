@@ -1,0 +1,52 @@
+{
+  "sesion_id": 107,
+  "fecha": "2026-11-20",
+  "estado": "EN_CURSO",
+  "asignatura": "Prueba de concepto – Aula 6",
+  "codigo_asignatura": "POC-AULA-6",
+  "seccion": "POC-A6",
+  "aula": "Aula 6",
+  "docente": "Docente de prueba",
+  "video": "data/unc/salon/VID_20260907_102851_parte2_36s-fin.mp4",
+  "total_inscritos": 9,
+  "confirmados": 9,
+  "ausentes": 0,
+  "por_revisar": 1,
+  "no_reconocidos": 15,
+  "suplantaciones": 0,
+  "recortes": 15,
+  "capturas": [
+    {
+      "motivo": "PLENA",
+      "hora": "14:07",
+      "tomada_en": "2026-11-20T14:07:42.422376-05:00",
+      "n_caras": 18,
+      "n_confirmados": 8,
+      "ventana": "",
+      "semilla": "",
+      "imagen": "capturas_sesion/captura_plena_cf967fd7.jpg"
+    },
+    {
+      "motivo": "ALEATORIA",
+      "hora": "14:01",
+      "tomada_en": "2026-11-20T14:01:32.100886-05:00",
+      "n_caras": 14,
+      "n_confirmados": 4,
+      "ventana": "25-75",
+      "semilla": "769442c3",
+      "imagen": "capturas_sesion/captura_aleatoria_6dc78572.jpg"
+    },
+    {
+      "motivo": "CIERRE",
+      "hora": "14:07",
+      "tomada_en": "2026-11-20T14:07:27.645535-05:00",
+      "n_caras": 18,
+      "n_confirmados": 5,
+      "ventana": "80-100",
+      "semilla": "769442c3",
+      "imagen": "capturas_sesion/captura_cierre_cca39f89.jpg"
+    }
+  ],
+  "simulado": false,
+  "origen": "Ejecución real del flujo en vivo sobre el video parte 2"
+}
