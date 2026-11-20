@@ -93,6 +93,14 @@ class RegistroAsistencia(models.Model):
     hora_salida = models.TimeField(null=True, blank=True, verbose_name="hora de salida")
     ultima_vez_visto = models.TimeField(null=True, blank=True, verbose_name="última vez visto")
     similitud_ia = models.FloatField(null=True, blank=True, verbose_name="similitud ia")
+    mejor_coincidencia = models.CharField(
+        max_length=100, blank=True, default="",
+        verbose_name="mejor coincidencia",
+        help_text="Alias del registro mas parecido cuando la persona no fue confirmada."
+    )
+    mejor_similitud = models.FloatField(
+        null=True, blank=True, verbose_name="similitud de la mejor coincidencia"
+    )
     es_fraude = models.BooleanField(default=False, verbose_name="¿es fraude?")
     captura_fraude = models.ImageField(upload_to="fraudes/", null=True, blank=True, verbose_name="captura de fraude")
     tipo_evento = models.CharField(
@@ -109,6 +117,15 @@ class RegistroAsistencia(models.Model):
         verbose_name = "registro de asistencia"
         verbose_name_plural = "registros de asistencia"
         unique_together = ("sesion", "estudiante")
+
+    @property
+    def en_revision(self):
+        """Asistencia en la banda 0.30-0.40: el docente decide si la acepta."""
+        return (
+            not self.alerta_revisada
+            and self.similitud_ia is not None
+            and self.similitud_ia < 0.40
+        )
 
     @property
     def posible_fuga(self):
@@ -223,3 +240,51 @@ class RegistroAsistencia(models.Model):
     def __str__(self):
         estudiante_name = self.estudiante.user.username if self.estudiante else "Desconocido"
         return f"{estudiante_name} - {self.sesion.asignacion_clase.asignatura.nombre} ({self.sesion.fecha})"
+
+
+class CapturaSesion(models.Model):
+    """Evidencia fotografica de una sesion, siempre con los rostros difuminados.
+
+    El video no se transmite ni se guarda: de cada jornada quedan tres capturas
+    (plena, aleatoria y cierre) y, si hay una alerta, una captura del evento.
+    """
+
+    class Motivo(models.TextChoices):
+        PLENA = "PLENA", "Plena"
+        ALEATORIA = "ALEATORIA", "Aleatoria"
+        CIERRE = "CIERRE", "Cierre"
+        EVENTO = "EVENTO", "Evento"
+
+    sesion = models.ForeignKey(
+        SesionClase, on_delete=models.CASCADE, related_name="capturas",
+        verbose_name="sesión",
+    )
+    imagen = models.ImageField(upload_to="capturas_sesion/", verbose_name="imagen")
+    motivo = models.CharField(
+        max_length=20, choices=Motivo.choices, default=Motivo.PLENA,
+        verbose_name="motivo",
+    )
+    tomada_en = models.DateTimeField(default=timezone.now, verbose_name="tomada en")
+    n_caras = models.PositiveSmallIntegerField(default=0, verbose_name="caras detectadas")
+    n_confirmados = models.PositiveSmallIntegerField(default=0, verbose_name="caras confirmadas")
+    semilla = models.CharField(
+        max_length=64, blank=True, default="", verbose_name="semilla del sorteo"
+    )
+    ventana = models.CharField(
+        max_length=40, blank=True, default="",
+        verbose_name="ventana del sorteo",
+        help_text="Franja de la clase en la que se sorteo el instante, por ejemplo 25-75.",
+    )
+    registro = models.ForeignKey(
+        RegistroAsistencia, on_delete=models.SET_NULL, null=True, blank=True,
+        related_name="capturas_evento", verbose_name="registro asociado",
+        help_text="Solo para las capturas de un evento (intruso o suplantacion).",
+    )
+
+    class Meta:
+        verbose_name = "captura de sesión"
+        verbose_name_plural = "capturas de sesión"
+        ordering = ["tomada_en"]
+
+    def __str__(self):
+        return f"{self.get_motivo_display()} · sesión {self.sesion_id}"
