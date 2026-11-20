@@ -106,7 +106,10 @@ class ProgramadorCapturas:
                 eventos.append(motivo)
 
         for motivo in eventos:
-            self._guardar(motivo, frame, decisiones, guardar)
+            try:
+                self._guardar(motivo, frame, decisiones, guardar)
+            except Exception as exc:
+                print(f"[AVISO] No se pudo guardar la captura {motivo}: {exc}")
 
         return eventos
 
